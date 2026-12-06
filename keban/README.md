@@ -1,70 +1,47 @@
 # 课伴｜课程笔记学习助手
 
-一个可安装到手机桌面的渐进式网页应用（PWA）。核心功能不依赖账号：笔记、课程和复习结果保存在当前浏览器；完成首次联网访问后，应用界面也可离线打开。发布时放在 `Acheerasa/ssssss` 仓库的 `keban/` 子目录中，不覆盖仓库现有文件。
+打开 [课伴网页](https://acheerasa.github.io/ssssss/) 即可使用。添加笔记后可在本机生成复习卡；也可连接 DeepSeek 生成摘要、重点和练习题。
 
-## 当前功能
+## 怎么使用
 
-- 粘贴课程笔记，导入 `.txt` / `.md` 文本文件，或用 DeepSeek 解析 PDF、Word、PPT 和常见图片（当前 Worker 限制 20 MB）。
-- 本机按段落生成复习卡；也可通过可选的 DeepSeek 服务生成摘要、考点、记忆卡和单选小测。
-- 卡片翻面、标记掌握情况、学习进度记录。
-- 间隔复习、笔记搜索、编辑、删除，以及 JSON 备份导入和导出。
-- 可选的端到端加密云备份：在设备间手动上传与恢复。
-- 手机适配、PWA 安装提示与离线页面缓存。
+1. 点“添加笔记”，填写笔记标题和课程名称。
+2. 粘贴课堂笔记，点“整理并保存”。TXT/Markdown 文件也可以直接导入。
+3. 打开“我的笔记”查看保存内容，或打开“复习卡片”翻卡自测。
+4. 如需 AI，在“连接 DeepSeek AI”中设置服务。没有 AI 服务时，普通文字笔记仍可在本机整理。
 
-不配置 DeepSeek 服务时，PDF、Word、PPT 和图片不会被解析；可复制其中的文字使用本机整理。文件解析由 DeepSeek 处理，上传成功后按其规则计费。
+笔记默认保存在当前浏览器。换设备前请导出备份。使用 AI 时，所选笔记内容会发送到你部署的后端并转发给 DeepSeek。
 
-## 发布网页到 GitHub Pages
+## 接入 DeepSeek
 
-1. 将本文件夹内容放在仓库的 `keban/` 子目录，保留仓库现有文件。
-2. 在仓库根目录添加 `.nojekyll`，然后打开 **Settings → Pages**，选择 **Deploy from a branch**，分支选 `main`，目录选 `/(root)`，保存。
-3. 发布网址为 `https://acheerasa.github.io/ssssss/keban/`。GitHub Pages 可能需要几分钟完成首次发布。
-4. 手机浏览器打开该网址；iPhone 用 Safari 的“分享 → 添加到主屏幕”，Android 用 Chrome 菜单中的“安装应用”或“添加到主屏幕”。
+GitHub Pages 是静态网页，不能安全保存 DeepSeek API Key。课伴通过 Cloudflare Worker 在服务器端保管密钥。需要 Cloudflare 账号、DeepSeek API Key 和电脑上的 Node.js。
 
-详细说明见 [GitHub Pages 官方发布指南](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+1. 从 GitHub 仓库下载项目，打开终端进入 `keban/worker` 文件夹。
+2. 运行 `npx wrangler login` 并登录 Cloudflare。
+3. 分别设置服务器密钥：
 
-## 可选：部署 DeepSeek AI 服务
+```powershell
+npx wrangler secret put DEEPSEEK_API_KEY
+npx wrangler secret put APP_TOKEN
+```
 
-GitHub Pages 只能托管静态网页，因此 DeepSeek API 密钥不能安全地放进 `index.html`。本项目提供 Cloudflare Worker 后端：Worker 使用服务端密钥调用 DeepSeek，网页只向 Worker 发送笔记内容和访问码。没有设置 Worker 时，“本机整理”仍然可用。
+第一项按提示粘贴 DeepSeek API Key。第二项是你自己设置的访问码。可以用以下 PowerShell 命令生成随机访问码：
 
-### 需要准备
+```powershell
+[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+```
 
-- 一个 Cloudflare 账号。
-- 一个 DeepSeek API Key。
-- Node.js/npm，以及 Cloudflare Wrangler CLI 的登录授权。
+两个密钥只输入 Cloudflare 提示框，不要放进网页、GitHub 文件或聊天消息。
 
-### 部署步骤
+4. 部署 Worker：`npx wrangler deploy`。记下命令显示的 Worker 地址，例如 `https://keban-ai.你的账号.workers.dev`。
+5. 打开课伴网页，在“添加笔记”页面展开“连接 DeepSeek AI”，填写 Worker 地址和刚设置的 `APP_TOKEN`，点“测试连接”。显示成功后即可使用 AI 整理。
 
-1. 编辑 `worker/wrangler.jsonc`，把 `ALLOWED_ORIGIN` 设为 `https://acheerasa.github.io`（只填网站来源，不加仓库或子目录路径）。
-2. 在终端进入 `worker` 目录，运行 `npx wrangler login` 完成 Cloudflare 登录。
-3. 创建用于加密备份的 KV 空间：
+## 隐私与费用
 
-   ```text
-   npx wrangler kv namespace create KEBAN_SYNC
-   ```
+- DeepSeek API Key 只保存在 Cloudflare Worker Secret 中。
+- 只有点击 AI 整理时，当前笔记或文档才会上传至服务端。
+- DeepSeek API 使用可能产生费用，生成内容请对照课程资料核实。
+- 默认部署不启用跨设备云同步，避免额外配置。
+- 文档解析支持 DeepSeek Files API 支持的格式；当前 Worker 限制 20 MB。
 
-   将命令返回的 namespace ID 填进 `wrangler.jsonc` 中 `kv_namespaces` 的 `id`。
-
-4. 分别添加服务端密钥：
-
-   ```text
-   npx wrangler secret put DEEPSEEK_API_KEY
-   npx wrangler secret put APP_TOKEN
-   ```
-
-   按提示粘贴 DeepSeek API Key。`APP_TOKEN` 请自行生成一段长且随机的访问码；不要把 DeepSeek API Key 放进网页、GitHub 仓库或聊天消息。
-
-5. 部署 Worker：`npx wrangler deploy`。命令会显示 Worker 地址，形如 `https://keban-ai.你的账号.workers.dev`。
-6. 在课伴网页打开“导入笔记”，填入 Worker 地址和 `APP_TOKEN`，再点“DeepSeek AI 整理”。访问码只存于当前浏览器；可在浏览器本地数据中清除。
-7. 在“复习计划”设置一个至少 16 位的随机同步密钥。其他设备输入同一密钥后，可以上传或恢复加密备份。恢复会覆盖当前设备的本地笔记，操作前先导出本机备份。
-
-Worker 使用 DeepSeek 的 Chat Completions API 与 `deepseek-flash` 模型。接口和模型名称可查阅 [DeepSeek 官方 API 文档](https://api-docs.deepseek.com/api/create-chat-completion/)。Cloudflare 密钥通过 Wrangler Secret 保存，详情见 [Cloudflare 官方 Secret 文档](https://developers.cloudflare.com/workers/configuration/secrets/)。
-
-### 隐私与数据
-
-- 不接 AI 时，笔记只写入浏览器本地存储，不会发送到服务器。
-- 接 DeepSeek 整理时，当前笔记正文会发送到你配置的 Cloudflare Worker，再转发至 DeepSeek。
-- 解析 PDF、Word、PPT 或图片时，文件会经 Worker 上传至 DeepSeek，并设置一小时后过期；上传解析可能按页计费，图表解析还会消耗模型输入用量。
-- 云同步需要手动上传/恢复。笔记在发送前由浏览器使用 AES-GCM 加密；Worker 仅收到派生的鉴权值和密文。同步密钥要自行保管，忘记后无法恢复云端内容。
-- AI 生成内容可能有误，复习前请对照课程资料核对。
-- 使用 DeepSeek API 与 Cloudflare KV 时，可能产生相应平台费用；请查看各自账号的用量与计费设置。
+Worker 调用 `deepseek-flash` 模型，参见 [DeepSeek 文档](https://api-docs.deepseek.com/guides/document_parsing/) 与 [Chat Completions API](https://api-docs.deepseek.com/api/create-chat-completion/)。
 
