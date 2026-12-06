@@ -45,7 +45,7 @@ async function processNotes(useAI=false){
  if(file&&!useAI){toast('此文件需连接 DeepSeek，可能产生费用；也可复制文字后免费整理');return}
  const chunks=txt?txt.split(/\n\s*\n|\n|(?<=[。！？；])\s*/u).map(s=>s.trim()).filter(s=>s.length>=8).slice(0,30):[];
  if(!file&&!chunks.length){toast('内容太短，建议每个知识点至少写一句话');return}
- const title=document.getElementById('noteTitle').value.trim()||(file?file.name.replace(/\.[^.]+$/,''):chunks[0].slice(0,18)),course=document.getElementById('noteCourse').value;let ai=null;
+ const title=document.getElementById('noteTitle').value.trim()||(file?file.name.replace(/\.[^.]+$/,''):chunks[0].slice(0,18)),course=document.getElementById('noteCourse').value.trim()||'未分类';let ai=null;
  if(useAI){
   const endpoint=document.getElementById('aiEndpoint').value.trim(),token=document.getElementById('aiToken').value.trim();if(!endpoint||!token){document.getElementById('aiSettings').open=true;toast('展开上方“连接 DeepSeek AI”进行设置');return}
   localStorage.setItem('keban-ai-endpoint',endpoint);localStorage.setItem('keban-ai-token',token);toast(file?'正在上传并解析文档…':'正在请求 DeepSeek 整理笔记…');
