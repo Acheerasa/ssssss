@@ -14,6 +14,11 @@ export default {
     const headers = corsHeaders(allowed);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     const path = new URL(request.url).pathname;
+    if (path === '/health' && request.method === 'GET') {
+      const auth = request.headers.get('Authorization') || '';
+      if (!env.APP_TOKEN || auth !== `Bearer ${env.APP_TOKEN}`) return Response.json({ error: '访问码不正确' }, { status: 401, headers });
+      return Response.json({ configured: Boolean(env.DEEPSEEK_API_KEY), provider: 'DeepSeek', model: 'deepseek-flash' }, { headers });
+    }
     if (path === '/sync' && (request.method === 'GET' || request.method === 'PUT' || request.method === 'DELETE')) {
       if (!env.KEBAN_SYNC) return Response.json({ error: '云同步 KV 尚未配置' }, { status: 503, headers });
       const bearer = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
