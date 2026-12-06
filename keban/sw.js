@@ -1,4 +1,4 @@
-const VERSION = 'keban-cache-v4';
+const VERSION = 'keban-cache-v5';
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'icon.svg'];
 self.addEventListener('install', event => {
