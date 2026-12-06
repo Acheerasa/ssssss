@@ -1,0 +1,13 @@
+{
+  "name": "课伴课程笔记学习助手",
+  "short_name": "课伴",
+  "description": "把课程笔记变成考点、记忆卡和复习计划。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9f7",
+  "theme_color": "#f7f9f7",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
+
