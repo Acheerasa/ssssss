@@ -1,132 +1,2458 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="auto">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f9f7"><meta name="description" content="课伴课程笔记学习助手：用 AI 整理课堂笔记、提炼考点、生成记忆卡和复习计划。支持手机使用、离线学习与加密备份。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://acheerasa.github.io/ssssss/"><meta property="og:title" content="课伴｜课程笔记学习助手"><meta property="og:description" content="整理课程笔记、提炼考点、生成记忆卡，制定复习计划。"><meta property="og:type" content="website"><meta property="og:url" content="https://acheerasa.github.io/ssssss/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>课伴｜课程笔记学习助手：AI整理、记忆卡与复习计划</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>课伴 · 课堂笔记与记忆卡｜把一节课变成能复习的东西</title>
+<meta name="description" content="课伴是一款给大学生的课堂笔记工具：粘贴笔记自动拆成记忆卡，按遗忘曲线安排复习，自带专注计时与待办。无需注册，数据只保存在自己的设备上，可离线使用，AI 整理完全可选。">
+<meta name="theme-color" content="#f6f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101917" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://acheerasa.github.io/ssssss/">
+<meta property="og:title" content="课伴 · 把一节课变成能复习的东西">
+<meta property="og:description" content="课堂笔记 → 记忆卡 → 按遗忘曲线复习。无需注册，数据本机，可离线。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://acheerasa.github.io/ssssss/">
+<meta property="og:locale" content="zh_CN">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f776b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E8%AF%BE%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f776b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E8%AF%BE%3C/text%3E%3C/svg%3E">
 <style>
-:root{--ink:#172d35;--muted:#84969a;--line:#e8efed;--green:#1f776b;--mint:#d9f0e8;--paper:#f5f8f6;--orange:#f1a66d;--blue:#dcecf4;--shadow:0 14px 38px #173b3210}
-*{box-sizing:border-box}body{margin:0;background:#f7f9f7;color:var(--ink);font-family:'DM Sans','Noto Sans SC',sans-serif}button{font:inherit;cursor:pointer;border:0} .app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}
-aside{height:100vh;position:sticky;top:0;padding:27px 18px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;padding:0 8px 34px;font-size:18px;font-weight:800;letter-spacing:.3px}.brandmark{width:34px;height:34px;border-radius:12px;background:#deeee7;display:grid;place-items:center;color:var(--green);font-size:18px}.navlabel{font-size:10px;letter-spacing:1.4px;color:#a8b6b3;padding:0 12px 10px;font-weight:700}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#718481;text-align:left;padding:11px 12px;border-radius:11px;font-size:13px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#edf6f1;color:var(--green);font-weight:700}.nav .ico{width:17px;text-align:center;font-size:15px}.sidecourse{margin-top:30px}.course-link{padding:10px 11px;color:#60736f;font-size:12px;display:flex;align-items:center;gap:9px;border-radius:9px}.dot{width:8px;height:8px;border-radius:50%;background:#85b8a8}.sidebottom{margin-top:auto;background:#f1f7f3;padding:14px;border-radius:14px;font-size:11px;color:#78908a;line-height:1.65}.sidebottom strong{display:block;color:#315c51;font-size:12px;margin-bottom:4px}
-main{max-width:1450px;width:100%;margin:auto;padding:28px 42px 52px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:29px}.crumb{font-size:12px;color:#91a09c}.crumb b{color:#59746d;font-weight:600}.profile{display:flex;align-items:center;gap:11px;font-size:12px;color:#576b67}.avatar{width:34px;height:34px;border-radius:50%;background:#f4dfc9;display:grid;place-items:center;font-weight:700;color:#94694a}.welcome{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}.eyebrow{color:var(--green);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.welcome h1{font-size:28px;letter-spacing:-.7px;margin:8px 0 7px}.welcome p{margin:0;color:#8b9a96;font-size:12px}.date{font-size:11px;color:#8a9995;padding-bottom:4px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,.8fr);gap:19px}.hero{background:#e8f2ed;border-radius:18px;padding:22px 24px;min-height:174px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:210px;height:210px;border-radius:50%;background:#d9eae1;right:70px;top:25px;opacity:.68}.hero-copy{position:relative;z-index:1}.hero h2{font-size:21px;line-height:1.45;margin:0 0 8px;max-width:350px}.hero p{font-size:11px;color:#6f8d83;margin:0 0 17px}.primary{background:var(--green);color:white;padding:10px 15px;border-radius:9px;font-size:11px;font-weight:700;box-shadow:0 5px 12px #1f776b30}.primary:hover{background:#155d53}.hero-art{position:relative;z-index:1;width:145px;height:130px;margin-right:38px}.book{position:absolute;background:#fff;border-radius:8px;box-shadow:0 10px 24px #35625320}.book.one{width:72px;height:98px;top:21px;left:17px;transform:rotate(-10deg);padding:15px 9px}.book.two{width:76px;height:102px;top:9px;left:66px;transform:rotate(9deg);padding:16px 10px;background:#f9fffc}.line{height:5px;background:#e6eee9;border-radius:4px;margin:6px 0}.line.ac{background:#a8d1bd;width:75%}.spark{position:absolute;color:#e5a261;font-size:23px;right:5px;top:8px}.streak{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.streakhead{display:flex;justify-content:space-between;color:#80918c;font-size:11px}.streakhead span{color:#d78248;font-weight:700}.streak strong{font-size:29px;margin-top:11px;display:block}.streak small{font-size:10px;color:#9aa9a4}.week{display:flex;justify-content:space-between;margin-top:13px}.day{font-size:9px;color:#9aa9a4;text-align:center}.bubble{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;margin:0 auto 5px;background:#f1f5f2;color:#a3b0ac}.day.done .bubble{background:#dcefe5;color:#38836f}.day.today .bubble{background:#1f776b;color:white}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:27px 0 13px}.section-head h3{margin:0;font-size:14px}.textbtn{background:none;color:var(--green);font-size:10px;font-weight:700}.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.course{background:white;border:1px solid var(--line);padding:15px;border-radius:14px;min-height:128px;cursor:pointer;transition:.18s}.course:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.course-top{display:flex;justify-content:space-between;align-items:center}.courseicon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;font-size:15px}.chem{background:#fbe9dc}.math{background:#e8e8f7}.eng{background:#e0f0e9}.more{color:#a3b1ad}.course h4{font-size:12px;margin:12px 0 4px}.course p{font-size:9px;color:#96a49f;margin:0}.progress{height:4px;background:#edf2ef;border-radius:8px;margin-top:12px;overflow:hidden}.progress i{height:100%;display:block;background:#6cad91;border-radius:8px}.taskgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}.task:hover{border-color:#b5d5c6}.taskicon{width:36px;height:36px;background:#f1f6f2;border-radius:11px;display:grid;place-items:center;font-size:15px}.task strong{font-size:11px;display:block;margin-bottom:4px}.task small{font-size:9px;color:#94a29e}.task .arrow{margin-left:auto;color:#9badA6;font-size:15px}.bottomgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:15px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.panel h3{font-size:12px;margin:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead span{font-size:9px;color:#9aa8a3}.note-row{display:flex;align-items:center;padding:9px 0;border-top:1px solid #f0f3f1;gap:10px}.note-tag{font-size:9px;border-radius:6px;padding:5px 7px;background:#f0f6f2;color:#4e8270}.note-title{font-size:10px;flex:1}.note-date{font-size:9px;color:#9ba9a5}.goal{display:flex;align-items:center;gap:13px}.ring{width:59px;height:59px;border-radius:50%;background:conic-gradient(#4d9b7d 0 72%,#e9f0ec 72% 100%);display:grid;place-items:center;position:relative}.ring:before{content:'';position:absolute;inset:6px;border-radius:50%;background:white}.ring b{z-index:1;font-size:12px}.goal p{font-size:10px;color:#7d8f89;line-height:1.6}.goal p strong{color:#304f45}
-.view{display:none}.view.show{display:block}.lesson-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.back{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:#536e65}.lesson-head h2{font-size:21px;margin:0}.lesson-layout{display:grid;grid-template-columns:1.45fr .75fr;gap:16px}.paper{background:white;border:1px solid var(--line);border-radius:16px;padding:25px 28px;line-height:1.85;font-size:13px;color:#53635f}.paper h3{font-size:18px;color:#203a34;margin:0 0 6px}.paper .meta{font-size:10px;color:#9aa8a3;margin-bottom:22px}.paper h4{font-size:13px;color:#315f50;margin:21px 0 7px}.paper mark{background:#fff1cf;color:#674e21;padding:1px 4px;border-radius:3px}.callout{background:#eff7f2;border-left:3px solid #65a989;padding:10px 12px;margin:14px 0;color:#55766a;font-size:11px}.rightbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;height:max-content}.rightbox h3{font-size:13px;margin:0 0 14px}.keypoint{padding:11px 0;border-top:1px solid #eef2ef;font-size:11px;line-height:1.6;color:#667873}.keypoint b{color:#316b59}.quizopt{display:block;width:100%;text-align:left;background:#f7faf8;border:1px solid #e8efeb;padding:10px;border-radius:9px;margin:8px 0;font-size:10px;color:#52645e}.quizopt:hover{border-color:#8abca2}.quizopt.correct{background:#e5f4eb;border-color:#74b490;color:#286b51}.quizopt.wrong{background:#fff0e8;border-color:#e2a17d;color:#a65832}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#203d35;color:white;border-radius:10px;padding:11px 16px;font-size:11px;transition:.25s;opacity:0;z-index:4}.toast.on{transform:translateX(-50%) translateY(0);opacity:1}.upload{border:1px dashed #9fc7b2;border-radius:14px;padding:28px;text-align:center;background:#f7fbf8;color:#69877b}.upload b{display:block;font-size:14px;margin:9px}.upload p{font-size:10px}.upload input{display:none}.upload label{display:inline-block;background:var(--green);color:#fff;padding:9px 14px;border-radius:8px;font-size:10px;cursor:pointer}.empty-note{font-size:12px;color:#879792;line-height:1.8}
-@media(max-width:900px){.app{grid-template-columns:70px 1fr}aside{padding:20px 10px}.brand{padding:0 8px 30px}.brand span:last-child,.navlabel,.nav button .label,.sidecourse,.sidebottom{display:none}.nav button{justify-content:center;padding:12px 4px}.nav .ico{font-size:18px}main{padding:24px}.grid{grid-template-columns:1fr}.streak{min-height:145px}.lesson-layout{grid-template-columns:1fr}.rightbox{order:-1}}
-@media(max-width:600px){.app{display:block}aside{height:58px;width:100%;position:sticky;z-index:3;top:0;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:0 14px}.brand{padding:0;margin-right:auto}.brand span:last-child{display:inline}.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #173b320c}.nav button{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;border-radius:8px;font-size:9px}.nav button .label{display:block!important}.nav .ico{font-size:16px}main{padding:18px 14px calc(86px + env(safe-area-inset-bottom))}.topbar{margin-bottom:23px}.welcome h1{font-size:22px}.date{display:none}.hero{padding:18px;min-height:160px}.hero h2{font-size:18px;max-width:240px}.hero-art{margin-right:-35px;transform:scale(.8)}.courses{grid-template-columns:1fr 1fr}.course:last-child{display:none}.taskgrid,.bottomgrid{grid-template-columns:1fr}.section-head{margin-top:23px}.paper{padding:19px;font-size:12px}.lesson-head h2{font-size:17px}}
-</style><style>
-.simple-start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.simple-action{min-height:150px;padding:22px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:9px;box-shadow:var(--shadow)}.simple-action:hover{border-color:#8abca2;transform:translateY(-1px)}.simple-action span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-weight:800}.simple-action b{font-size:16px}.simple-action small,.small-help{font-size:12px;color:var(--muted)}.quick-help{max-width:760px;padding:22px}.quick-help h3{margin:0 0 8px}.quick-help p{line-height:1.8;color:#64756f;font-size:13px}.quick-help .small-help{font-size:11px;margin:14px 0 0}.note-list-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.note-list-row button:first-child{flex:1;text-align:left;font-weight:700}.easy-options{margin-top:16px}.easy-options summary{cursor:pointer;color:#597268;font-size:12px}.easy-options input{margin-top:8px}@media(max-width:700px){.simple-start{grid-template-columns:1fr;gap:9px}.simple-action{min-height:auto;padding:15px;display:grid;grid-template-columns:32px 1fr;gap:2px 10px}.simple-action span{grid-row:span 2}.quick-help{padding:17px}}
- .benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.benefits span{font-size:11px;padding:6px 11px;border-radius:999px;background:#eaf4ef;color:#386a57}.simple-action,.primary,.quizopt{touch-action:manipulation}.simple-action:focus-visible,.primary:focus-visible,.quizopt:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #61a88e;outline-offset:2px}.ai-settings{margin-top:15px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}.ai-settings summary{cursor:pointer;font-weight:700;font-size:12px;color:#315f50}.ai-settings a{color:#1f776b}.ai-settings button{margin-top:8px}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.focus-panel,.todo-panel{padding:22px}.tool-intro{font-size:12px;color:var(--muted);line-height:1.7}.timer-clock{font-size:58px;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums;font-weight:800;color:#245d50;margin:25px 0 4px}.timer-mode{text-align:center;color:#779189;font-size:12px}.timer-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}.timer-controls select,.todo-form input{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:12px inherit;min-height:42px}.timer-summary{text-align:center;font-size:12px;color:var(--muted)}.todo-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.todo-form input:first-child,.todo-form button{grid-column:1/-1}.task-list{margin-top:15px}.study-task{display:grid;grid-template-columns:22px 1fr auto;align-items:start;gap:9px;padding:12px 0;border-top:1px solid var(--line)}.study-task input{margin-top:4px}.study-task.done .task-name{text-decoration:line-through;color:#8a9993}.task-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}.task-meta{font-size:10px;color:var(--muted);margin-top:3px}.task-delete{color:#8a9993;background:transparent;padding:3px 6px}@media(max-width:700px){.tools-grid{grid-template-columns:1fr}.focus-panel,.todo-panel{padding:17px}}.game-launch{margin-top:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.game-launch h3,.game-board h3,.badges-panel h3{margin:0 0 7px}.game-launch p,.game-board p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.game-top label{font-size:12px;color:#567067}.game-top select{margin-left:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.game-score{font-size:13px;color:#62776f}.game-score b{font-size:20px;color:var(--green)}.game-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.game-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;color:var(--ink);box-shadow:var(--shadow);min-height:140px}.game-card:hover{border-color:#8abca2;transform:translateY(-1px)}.game-emoji{font-size:24px}.game-card small{font-size:11px;color:var(--muted);line-height:1.6}.game-board{min-height:130px;padding:20px}.game-question{font-size:18px;line-height:1.65;font-weight:700;margin:13px 0}.game-answer{padding:14px;background:#eff7f2;border-radius:10px;line-height:1.75;font-size:14px;margin:12px 0}.game-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.game-progress{font-size:11px;color:var(--muted)}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.match-tile{background:#f5f8f6;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;color:var(--ink);font-size:12px;line-height:1.6;min-height:64px;overflow-wrap:anywhere}.match-tile.selected{border-color:#2e8b70;background:#eaf6ef}.match-tile.matched{opacity:.5;background:#eff4f1}.badges-panel{margin-top:16px;padding:18px}.badge-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#fff2ce;color:#72551b;font-size:11px;margin:5px}.badge-locked{background:#f3f5f4;color:#9aa6a0}@media(max-width:700px){.game-launch{align-items:flex-start;flex-direction:column}.game-choices{grid-template-columns:1fr}.game-card{min-height:105px;padding:14px}.game-top{align-items:flex-start;flex-direction:column}.game-top select{max-width:60vw}.match-grid{grid-template-columns:1fr 1fr;gap:6px}.match-tile{font-size:11px;padding:9px;min-height:72px}}.rps-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.rps-options .game-card{align-items:center;min-height:110px}.guess-form{display:flex;gap:8px;max-width:430px;margin:17px 0}.guess-form input{flex:1;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;font:14px inherit}.reaction-zone{width:100%;min-height:150px;border:0;border-radius:14px;color:#24342c;font-size:19px;font-weight:800;margin:15px 0;touch-action:manipulation}.reaction-idle{background:#eef1ef}.reaction-wait{background:#eaa39a;color:#56211e}.reaction-ready{background:#78c995;color:#143c25}.game-choices{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){.game-choices{grid-template-columns:1fr}.rps-options .game-card{min-height:85px}.reaction-zone{min-height:130px}}.ttt-grid{display:grid;grid-template-columns:repeat(3,76px);gap:7px;margin:18px 0}.ttt-cell{height:76px;border-radius:12px;background:#edf5f1;color:#276553;font-size:30px;font-weight:800}.ttt-cell:hover{background:#dceee5}.mole-stats{margin:13px 0;color:#566b63;font-size:13px}.mole-stats b{color:#1f776b;font-size:18px}.mole-grid{display:grid;grid-template-columns:repeat(3,minmax(68px,92px));gap:10px;margin:16px 0 8px}.mole-hole{aspect-ratio:1;border-radius:50%;background:#eee4d9;color:#a28770;font-size:25px;box-shadow:inset 0 -5px #d8c9bc;touch-action:manipulation}.mole-hole.mole-active{background:#dff2e4;box-shadow:inset 0 -5px #b8d9be;font-size:38px}.mole-hole:active{transform:scale(.95)}.home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:22px 0}.home-stats div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}.home-stats b{font-size:22px;color:var(--green)}.home-stats span{font-size:11px;color:var(--muted)}@media(max-width:600px){.home-stats{gap:7px;margin:16px 0}.home-stats div{padding:11px 9px}.home-stats b{font-size:19px}.home-stats span{font-size:10px}}.backup-actions{display:flex;gap:8px;flex-wrap:wrap}.local-note{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}.backup-actions button{padding:7px 9px}@media(max-width:600px){.backup-actions button{font-size:10px;padding:6px 7px}}</style></head>
-<body><div class="app"><aside><div class="brand"><span class="brandmark">课</span><span>课伴</span></div><div class="navlabel">学习空间</div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span><span class="label">首页</span></button><button data-view="course"><span class="ico">▤</span><span class="label">我的笔记</span></button><button data-view="review"><span class="ico">✧</span><span class="label">复习卡片</span></button><button data-view="upload"><span class="ico">＋</span><span class="label">添加笔记</span></button><button data-view="tools"><span class="ico">◷</span><span class="label">专注待办</span></button></nav><div class="sidebottom"><strong>笔记保存在本机</strong>换浏览器或清理数据前，请先导出备份。</div></aside>
-<main><div class="topbar"><div class="crumb">课伴　/　<b id="crumb">首页</b></div><div class="profile"><button id="installApp" class="textbtn" style="display:none">安装课伴</button></div></div>
-<section class="view show" id="home"><div class="welcome"><div><h1>你好，欢迎使用课伴</h1><p>任何专业都能用，手机和电脑都能打开。<br>免费整理课堂笔记，生成复习卡。</p><div class="benefits"><span>不限专业</span><span>无需注册</span><span>本机保存</span><span>不接 AI 也能用</span></div><div class="home-stats"><div><b id="statNotes">0</b><span>份笔记</span></div><div><b id="statDue">0</b><span>张待复习</span></div><div><b id="statFocus">0</b><span>今日专注分钟</span></div></div></div></div>
-<div class="simple-start"><button class="simple-action" onclick="switchView('upload')"><span>1</span><b>添加课堂笔记</b><small>粘贴文字或选择文件</small></button><button class="simple-action" onclick="switchView('course')"><span>2</span><b>查看整理好的笔记</b><small>随时搜索、编辑和继续学习</small></button><button class="simple-action" onclick="switchView('review')"><span>3</span><b>开始复习</b><small>翻开记忆卡，看看自己记住多少</small></button></div>
-<div class="panel quick-help"><h3>第一次使用？</h3><p>点“添加课堂笔记”，写个标题，再粘贴笔记内容，最后点“整理并保存”。不使用 AI 也能制作复习卡。</p><button class="primary" onclick="switchView('upload')">现在添加笔记　→</button><p class="small-help">提示：笔记默认只保存在当前设备的浏览器里。</p></div></section>
-<section class="view" id="course"><div class="welcome"><div><h1>我的笔记</h1><p>你保存的课堂笔记都会在这里。</p></div><button class="primary" onclick="switchView('upload')">＋ 添加笔记</button></div><div class="panel"><div class="panelhead"><h3>已保存的笔记</h3><div class="backup-actions"><button class="textbtn" onclick="exportNotes()">下载本地备份</button><button class="textbtn" onclick="document.getElementById('backupFile').click()">从备份恢复</button></div></div><p class="local-note">笔记自动保存在这台设备的浏览器。下载备份后，可存到本地文件夹或在其他设备恢复。</p><div id="homeNotes" class="empty-note">还没有笔记。点“添加笔记”开始使用。</div></div></section>
-<section class="view" id="review"><div class="welcome"><div><h1>复习计划</h1><p>先回忆，再翻答案；按自己的掌握情况安排下一次复习。</p></div></div><div class="grid"><div class="panel"><div class="panelhead"><h3>我的记忆卡</h3><span id="cardCount">0 张 · 保存在此浏览器</span></div><div id="reviewCard" class="empty-note">还没有自己的记忆卡。先导入一份笔记，课伴会按段落帮你拆成复习卡。</div><div id="cardActions" style="display:none;margin-top:16px;gap:8px"><button class="quizopt" style="display:inline-block;width:auto" onclick="rateCard(false)">还不熟，稍后再看</button><button class="primary" onclick="rateCard(true)">记住了 ✓</button></div><div style="margin-top:20px"><input id="searchNotes" oninput="filterSavedNotes(this.value)" placeholder="搜索课程或笔记标题" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:11px inherit"><div id="savedNotes" style="margin-top:8px"></div></div><div style="margin-top:10px"><button class="textbtn" onclick="document.getElementById('backupFile').click()">导入 JSON 备份</button><button class="textbtn" onclick="exportNotes()">导出 JSON 备份</button></div><input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importNotes(this)"><div style="margin-top:17px;padding:13px;background:#f5f8f6;border-radius:11px"><strong style="font-size:11px">跨设备加密同步（可选）</strong><input id="syncSecret" type="password" placeholder="设置长随机同步密钥，其他设备输入同一个密钥" style="width:100%;margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:10px;font:11px inherit"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="quizopt" style="width:auto;margin:0" onclick="syncCloud('pull')">从云端恢复</button><button class="primary" onclick="syncCloud('push')">加密上传　↑</button><button class="textbtn" onclick="syncCloud('delete')">删除云端备份</button></div><small style="display:block;color:#899892;font-size:9px;margin-top:8px">需先部署 Cloudflare Worker 与 KV。密钥不要遗忘；忘记后无法解密云端备份。</small></div></div><div class="panel"><div class="panelhead"><h3>记忆节奏</h3><span>本地记录</span></div><div class="goal"><div class="ring"><b id="mastery">0%</b></div><p><strong>每天复习一点</strong><br>卡片和掌握情况保存在当前浏览器。<br>清除浏览器数据后记录会被删除。</p></div></div></div></section>
-<section class="view" id="tools"><div class="welcome"><div><h1>专注与待办</h1><p>安排一段专注时间，把今天要做的事记下来。</p></div></div><div class="tools-grid"><div class="panel focus-panel"><div class="panelhead"><h3>专注计时</h3><span>本机记录</span></div><p class="tool-intro">开始后专心做一件事。时间结束会提醒你休息。</p><div class="timer-clock" id="timerClock" aria-live="polite">25:00</div><div class="timer-mode" id="timerMode">专注学习</div><div class="timer-controls"><select id="focusLength" onchange="setFocusLength(this.value)" aria-label="专注时长"><option value="15">15 分钟</option><option value="25" selected>25 分钟</option><option value="45">45 分钟</option></select><button class="primary" id="timerToggle" onclick="toggleFocusTimer()">开始专注</button><button class="textbtn" onclick="resetFocusTimer()">重置</button></div><p class="timer-summary" id="focusSummary">今天完成 0 次专注</p></div><div class="panel todo-panel"><div class="panelhead"><h3>课程待办</h3><span>只保存在此浏览器</span></div><p class="tool-intro">记录作业、复习和考试准备事项。</p><div class="todo-form"><input id="taskText" maxlength="100" placeholder="例如：完成化工原理习题" aria-label="待办内容"><input id="taskCourse" maxlength="40" placeholder="课程（可不填）" aria-label="课程名称"><input id="taskDate" type="date" aria-label="截止日期"><button class="primary" onclick="addStudyTask()">添加</button></div><div id="taskList" class="task-list"></div></div></div><div class="panel game-launch"><div><h3>休闲小游戏</h3><p>猜数字、石头剪刀布、反应力挑战。学习间隙轻松玩一会儿。</p></div><button class="primary" onclick="openGames()">去玩一会儿　→</button></div></section>
-<section class="view" id="games"><div class="welcome"><div><h1>休闲小游戏</h1><p>学习间隙玩一会儿，完全离线，不需要笔记或 AI。</p></div><button class="back" onclick="switchView('tools')">← 返回</button></div><div class="game-choices"><button class="game-card" onclick="startGuessGame()"><span class="game-emoji">🔢</span><b>猜数字</b><small>猜一个 1 到 100 的数字，看看几次能猜中。</small></button><button class="game-card" onclick="showRpsGame()"><span class="game-emoji">✊</span><b>石头剪刀布</b><small>和电脑来几局，看看今天手气如何。</small></button><button class="game-card" onclick="startReactionGame()"><span class="game-emoji">⚡</span><b>反应力挑战</b><small>等颜色变绿再点，测测你的反应速度。</small></button><button class="game-card" onclick="startTicGame()"><span class="game-emoji">⭕</span><b>井字棋</b><small>和电脑对弈，试着连成一条线。</small></button><button class="game-card" onclick="startMoleGame()"><span class="game-emoji">🐹</span><b>打地鼠</b><small>20 秒内点中更多冒出来的小地鼠。</small></button></div><div id="gameBoard" class="panel game-board"><h3>选一个小游戏</h3><p>点上面的卡片开始，随时可以返回。</p></div></section>
-<section class="view" id="upload"><div class="welcome"><div><h1>添加课堂笔记</h1><p>写标题、粘贴内容，再点“整理并保存”。</p></div></div><div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"><input id="noteTitle" placeholder="笔记标题，例如：今天的生物课" style="flex:2;min-width:190px;border:1px solid var(--line);border-radius:9px;padding:11px;font:12px inherit"><input id="noteCourse" list="courseChoices" placeholder="课程名称（可自己输入）" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:9px;padding:11px;font:12px inherit"><datalist id="courseChoices"><option value="有机化学"><option value="无机化学"><option value="分析化学"><option value="物理化学"><option value="高等数学"><option value="线性代数"><option value="概率论与数理统计"><option value="大学物理"><option value="大学英语"><option value="思想政治理论"><option value="计算机基础"><option value="程序设计"><option value="工程制图"><option value="化工原理"><option value="化工热力学"><option value="化学反应工程"><option value="化工设备基础"><option value="生物化学"><option value="材料科学基础"><option value="实验课程"></datalist></div><div class="upload"><div style="font-size:25px">↥</div><b id="fileLabel">选择 TXT / Markdown 文件</b><p>TXT / Markdown 可免费整理。PDF、Word、PPT 和图片需连接 DeepSeek，可能产生费用；也可以复制文字到下方免费整理。</p><label for="file">选择笔记文件</label><input type="file" id="file" accept=".txt,.md,.text,.pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.gif,.bmp,.tif,.tiff" onchange="filePicked(this)"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 8px"><h3 style="margin:0">粘贴课堂笔记</h3><button class="textbtn" onclick="fillDemoNote()">填入试用示例</button></div><textarea id="notes" placeholder="建议每个知识点单独一段，例如：\n\n概念：用自己的话写下这个知识点。\n\n步骤：按顺序写出解题或实验步骤。\n\n易错点：记录容易混淆的内容。" style="width:100%;height:160px;border:1px solid var(--line);border-radius:10px;padding:13px;font:12px inherit;resize:vertical;outline-color:#8abca2"></textarea><details id="aiSettings" class="ai-settings"><summary>连接 DeepSeek AI（首次使用时展开设置）</summary><div id="aiConfig" style="margin-top:12px;padding:13px;background:#f7faf8;border-radius:10px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px"><input id="aiEndpoint" placeholder="Worker 服务地址" style="min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;font:11px inherit"><input id="aiToken" type="password" placeholder="Worker 访问码" style="min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;font:11px inherit"></div><small style="display:block;color:#8b9994;font-size:9px;margin-top:7px">AI 服务未配置时仍可本机整理。API 密钥只放在 Worker 环境变量，不放进网页。</small></div><p style="font-size:11px;line-height:1.7;color:#687a73">需要先部署安全后端，再填入 Worker 地址和访问码。<a href="https://github.com/Acheerasa/ssssss/tree/main/keban/worker" target="_blank" rel="noopener">查看部署文件</a></p><button class="quizopt" style="width:auto" onclick="testAI()">测试连接</button></details><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;flex-wrap:wrap"><span style="font-size:10px;color:#94a39e">笔记默认只保存在本机。使用 AI 或文档解析时，内容会发送到 DeepSeek。</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" onclick="processNotes(false)">免费整理并保存</button><button class="quizopt" style="width:auto;margin:0" onclick="processNotes(true)">DeepSeek AI 整理（可选，可能收费）</button></div></div></div></section>
-
-</main></div><div class="toast" id="toast"></div><script>
-const names={home:'首页',course:'我的笔记',review:'复习卡片',upload:'添加笔记',tools:'专注待办',games:'休闲小游戏'};
-function switchView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));document.getElementById(id).classList.add('show');document.getElementById('crumb').textContent=names[id]||'学习首页';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
-let timer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),2600)}
-const STORE='keban-notes-v1';let library=[];let activeNote=null;let activeCards=[];let activeCard=0;let revealed=false;let selectedDocument=null;
-try{const saved=JSON.parse(localStorage.getItem(STORE)||'[]');library=Array.isArray(saved)?saved.filter(n=>n&&Array.isArray(n.cards)).map(n=>({...n,keyPoints:n.keyPoints||[],quiz:n.quiz||[],cards:n.cards.map(c=>({...c,q:String(c.q||c.question||''),a:String(c.a||c.answer||''),known:!!c.known}))})):[]}catch(e){library=[]}
-function saveLibrary(){try{localStorage.setItem(STORE,JSON.stringify(library));renderHomeNotes();renderHomeStats()}catch(e){toast('浏览器存储空间不足，请减少笔记长度')}}
-function renderHomeStats(){const due=library.reduce((n,x)=>n+(x.cards||[]).filter(c=>(c.dueAt||0)<=Date.now()).length,0);let focus={};try{focus=JSON.parse(localStorage.getItem('keban-focus-v1')||'{}')}catch{}const minutes=(focus[todayKey()]||{}).minutes||0;document.getElementById('statNotes').textContent=library.length;document.getElementById('statDue').textContent=due;document.getElementById('statFocus').textContent=minutes}
-function renderHomeNotes(){const box=document.getElementById('homeNotes');if(!box)return;box.innerHTML=library.length?library.map(n=>`<div class="note-list-row"><span class="note-tag">${esc(n.course||'课程')}</span><button class="textbtn" onclick="startReview(${n.id})">${esc(n.title)}</button><span class="note-date">${n.cards.length} 张卡</span><button class="textbtn" onclick="editNote(${n.id})">编辑</button></div>`).join(''):'还没有笔记。点“添加笔记”开始使用。'}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let focusRemaining=25*60,focusInterval=null,focusMode='focus',studyTasks=[];try{studyTasks=JSON.parse(localStorage.getItem('keban-tasks-v1')||'[]');if(!Array.isArray(studyTasks))studyTasks=[]}catch{studyTasks=[]}
-function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function updateFocusSummary(){let stats={};try{stats=JSON.parse(localStorage.getItem('keban-focus-v1')||'{}')}catch{}const x=stats[todayKey()]||{sessions:0,minutes:0};document.getElementById('focusSummary').textContent='今天完成 '+x.sessions+' 次专注 · '+x.minutes+' 分钟';renderHomeStats()}
-function paintFocusTimer(){const m=Math.floor(focusRemaining/60),sec=focusRemaining%60;document.getElementById('timerClock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');document.getElementById('timerMode').textContent=focusMode==='focus'?'专注学习':'休息一下';document.getElementById('timerToggle').textContent=focusInterval?'暂停':'开始'+(focusMode==='focus'?'专注':'休息')}
-function setFocusLength(value){if(focusInterval)return;focusMode='focus';focusRemaining=Number(value)*60;paintFocusTimer()}
-function toggleFocusTimer(){if(focusInterval){clearInterval(focusInterval);focusInterval=null;paintFocusTimer();return}focusInterval=setInterval(()=>{focusRemaining--;if(focusRemaining<=0){clearInterval(focusInterval);focusInterval=null;if(focusMode==='focus'){let stats={};try{stats=JSON.parse(localStorage.getItem('keban-focus-v1')||'{}')}catch{}const k=todayKey();stats[k]=stats[k]||{sessions:0,minutes:0};stats[k].sessions++;stats[k].minutes+=Number(document.getElementById('focusLength').value);localStorage.setItem('keban-focus-v1',JSON.stringify(stats));focusMode='break';focusRemaining=5*60;updateFocusSummary();toast('专注完成，休息 5 分钟吧')}else{focusMode='focus';focusRemaining=Number(document.getElementById('focusLength').value)*60;toast('休息结束，准备开始下一轮吧')}}paintFocusTimer()},1000);paintFocusTimer()}
-function resetFocusTimer(){if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusMode='focus';focusRemaining=Number(document.getElementById('focusLength').value)*60;paintFocusTimer()}
-function saveTasks(){localStorage.setItem('keban-tasks-v1',JSON.stringify(studyTasks));renderStudyTasks()}
-function addStudyTask(){const input=document.getElementById('taskText'),text=input.value.trim();if(!text){toast('先写下要做的事');input.focus();return}studyTasks.unshift({id:Date.now(),text,course:document.getElementById('taskCourse').value.trim(),date:document.getElementById('taskDate').value,done:false});saveTasks();input.value='';document.getElementById('taskCourse').value='';document.getElementById('taskDate').value='';toast('待办已添加')}
-function toggleStudyTask(id){const t=studyTasks.find(x=>x.id===id);if(t)t.done=!t.done;saveTasks()}
-function deleteStudyTask(id){studyTasks=studyTasks.filter(x=>x.id!==id);saveTasks()}
-function renderStudyTasks(){const box=document.getElementById('taskList');if(!box)return;if(!studyTasks.length){box.innerHTML='还没有待办。加一项作业或复习计划吧。';box.className='task-list empty-note';return}box.className='task-list';const list=[...studyTasks].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));box.innerHTML=list.map(t=>'<div class="study-task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' aria-label="完成待办" onchange="toggleStudyTask('+Number(t.id)+')"><div><div class="task-name">'+esc(t.text)+'</div><div class="task-meta">'+[t.course,t.date?'截止 '+t.date:''].filter(Boolean).map(esc).join(' · ')+'</div></div><button class="task-delete" aria-label="删除待办" onclick="deleteStudyTask('+Number(t.id)+')">删除</button></div>').join('')}
-let guessTarget=0,guessAttempts=0,reactionState='idle',reactionTimer=null,reactionStarted=0;
-function openGames(){switchView('games')}
-function showRpsGame(){let st={played:0,wins:0};try{st=JSON.parse(localStorage.getItem('keban-rps-v1')||'{"played":0,"wins":0}')}catch{}document.getElementById('gameBoard').innerHTML='<h3>石头剪刀布</h3><p>选一个出拳，和电脑来一局。</p><div class="rps-options"><button class="game-card" onclick="playRps(0)"><span class="game-emoji">✊</span><b>石头</b></button><button class="game-card" onclick="playRps(1)"><span class="game-emoji">✌️</span><b>剪刀</b></button><button class="game-card" onclick="playRps(2)"><span class="game-emoji">🖐️</span><b>布</b></button></div><div id="rpsResult" class="game-answer">准备好了吗？</div><p id="rpsStats" class="game-progress">累计 '+st.played+' 局 · 赢 '+st.wins+' 局</p>'}
-function playRps(user){const names=['石头','剪刀','布'],emojis=['✊','✌️','🖐️'],computer=Math.floor(Math.random()*3);let st={played:0,wins:0};try{st=JSON.parse(localStorage.getItem('keban-rps-v1')||'{"played":0,"wins":0}')}catch{}st.played++;let msg='平局！';if(user!==computer&&((user-computer+3)%3===2)){st.wins++;msg='你赢啦！'}else if(user!==computer)msg='电脑赢了，再来一局？';localStorage.setItem('keban-rps-v1',JSON.stringify(st));document.getElementById('rpsResult').innerHTML=emojis[user]+' 你出 '+names[user]+'　 VS　'+emojis[computer]+' 电脑出 '+names[computer]+'<br><b>'+msg+'</b>';document.getElementById('rpsStats').textContent='累计 '+st.played+' 局 · 赢 '+st.wins+' 局'}
-function startGuessGame(){guessTarget=1+Math.floor(Math.random()*100);guessAttempts=0;document.getElementById('gameBoard').innerHTML='<h3>猜数字</h3><p>我想好了一个 1 到 100 的数字，你来猜猜看。</p><div class="guess-form"><input id="guessInput" type="number" min="1" max="100" placeholder="输入 1 到 100" aria-label="猜一个数字" onkeydown="if(event.keyCode===13)submitGuess()"><button class="primary" onclick="submitGuess()">猜！</button></div><div id="guessResult" class="game-answer">准备好就开始猜吧。</div><p id="guessCount" class="game-progress">已猜 0 次</p><button class="textbtn" onclick="startGuessGame()">换一个数字</button>';document.getElementById('guessInput').focus()}
-function submitGuess(){const input=document.getElementById('guessInput'),n=Number(input.value),out=document.getElementById('guessResult');if(!Number.isInteger(n)||n<1||n>100){out.textContent='请输入 1 到 100 之间的整数。';return}guessAttempts++;document.getElementById('guessCount').textContent='已猜 '+guessAttempts+' 次';if(n===guessTarget){input.disabled=true;input.nextElementSibling.disabled=true;out.innerHTML='🎉 猜中啦！你用了 <b>'+guessAttempts+'</b> 次。<br><button class="primary" style="margin-top:10px" onclick="startGuessGame()">再玩一轮</button>'}else out.textContent=n<guessTarget?'再大一点 ↑':'再小一点 ↓';input.value='';input.focus()}
-function startReactionGame(){if(reactionTimer)clearTimeout(reactionTimer);reactionState='idle';let best=0;try{best=Number(localStorage.getItem('keban-reaction-best-v1'))||0}catch{}document.getElementById('gameBoard').innerHTML='<h3>反应力挑战</h3><p>点一下开始，等背景变绿后马上再点。不要提前点哦！</p><button id="reactionZone" class="reaction-zone reaction-idle" onclick="tapReaction()">点这里开始</button><div id="reactionResult" class="game-answer">准备测测你的反应速度？</div><p class="game-progress">个人最佳：'+(best?best+' 毫秒':'暂无')+'</p>'}
-function tapReaction(){const zone=document.getElementById('reactionZone'),out=document.getElementById('reactionResult');if(reactionState==='idle'){reactionState='waiting';zone.className='reaction-zone reaction-wait';zone.textContent='等绿色出现…';out.textContent='准备好，稳住手指';reactionTimer=setTimeout(()=>{reactionState='ready';reactionStarted=performance.now();zone.className='reaction-zone reaction-ready';zone.textContent='现在点！'},1000+Math.random()*2500);return}if(reactionState==='waiting'){clearTimeout(reactionTimer);reactionTimer=null;reactionState='idle';zone.className='reaction-zone reaction-idle';zone.textContent='太早啦，再试一次';out.textContent='等背景变绿再点哦';return}if(reactionState==='ready'){const ms=Math.round(performance.now()-reactionStarted);reactionState='idle';zone.className='reaction-zone reaction-idle';zone.textContent='再测一次';out.innerHTML='你的反应时间：<b>'+ms+' 毫秒</b>'+(ms<250?'，反应真快！':'，再试试看能不能更快！');let best=0;try{best=Number(localStorage.getItem('keban-reaction-best-v1'))||0}catch{}if(!best||ms<best){best=ms;localStorage.setItem('keban-reaction-best-v1',String(ms));out.innerHTML+=' 🏆 新纪录！'}const p=zone.parentElement.querySelector('.game-progress');if(p)p.textContent='个人最佳：'+best+' 毫秒'}}
-let ticBoard=Array(9).fill(''),ticFinished=false,moleIndex=-1,moleScore=0,moleSeconds=20,moleTick=null,moleMove=null;
-function ticWinner(board){const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(const line of lines){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return board[a]}return board.every(Boolean)?'tie':''}
-function startTicGame(){ticBoard=Array(9).fill('');ticFinished=false;renderTicGame('你先下，使用 X')}
-function renderTicGame(message){const box=document.getElementById('gameBoard');box.innerHTML='<h3>井字棋</h3><p>'+message+'</p><div class="ttt-grid">'+ticBoard.map((v,i)=>'<button class="ttt-cell" data-cell="'+i+'">'+(v||'　')+'</button>').join('')+'</div><button class="textbtn" onclick="startTicGame()">重新开始</button>';box.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>moveTic(Number(b.dataset.cell))))}
-function winningMove(mark){for(let i=0;i<9;i++){if(ticBoard[i])continue;ticBoard[i]=mark;const won=ticWinner(ticBoard)===mark;ticBoard[i]='';if(won)return i}return -1}
-function moveTic(i){if(ticFinished||ticBoard[i])return;ticBoard[i]='X';let result=ticWinner(ticBoard);if(result){finishTic(result);return}let move=winningMove('O');if(move<0)move=winningMove('X');if(move<0&&ticBoard[4]==='')move=4;if(move<0){const corners=[0,2,6,8].filter(x=>!ticBoard[x]);if(corners.length)move=corners[Math.floor(Math.random()*corners.length)]}if(move<0){const free=ticBoard.map((v,n)=>v? -1:n).filter(n=>n>=0);move=free[Math.floor(Math.random()*free.length)]}ticBoard[move]='O';result=ticWinner(ticBoard);if(result)finishTic(result);else renderTicGame('轮到你下，使用 X')}
-function finishTic(result){ticFinished=true;renderTicGame(result==='X'?'你赢啦！🎉':result==='O'?'电脑赢了，再来一局？':'平局！再试一次吧。')}
-function startMoleGame(){if(moleTick)clearInterval(moleTick);if(moleMove)clearInterval(moleMove);moleScore=0;moleSeconds=20;moleIndex=-1;const box=document.getElementById('gameBoard');box.innerHTML='<h3>打地鼠</h3><p>限时 20 秒，点中出现的小地鼠。空洞不扣分。</p><div class="mole-stats">剩余 <b id="moleTime">20</b> 秒　得分 <b id="moleScore">0</b></div><div id="moleGrid" class="mole-grid">'+Array.from({length:9},(_,i)=>'<button class="mole-hole" data-hole="'+i+'" aria-label="洞 '+(i+1)+'">·</button>').join('')+'</div><div id="moleResult" class="game-answer">准备开始！</div><button class="primary" onclick="startMoleGame()">再玩一轮</button>';document.querySelectorAll('.mole-hole').forEach(b=>b.addEventListener('click',()=>whackMole(Number(b.dataset.hole))));moveMole();moleMove=setInterval(moveMole,680);moleTick=setInterval(()=>{moleSeconds--;document.getElementById('moleTime').textContent=moleSeconds;if(moleSeconds<=0)finishMoleGame()},1000)}
-function moveMole(){if(moleSeconds<=0)return;const holes=[...document.querySelectorAll('.mole-hole')];holes.forEach(h=>{h.classList.remove('mole-active');h.textContent='·'});moleIndex=Math.floor(Math.random()*holes.length);holes[moleIndex].classList.add('mole-active');holes[moleIndex].textContent='🐹'}
-function whackMole(i){if(i!==moleIndex||moleSeconds<=0)return;moleScore++;document.getElementById('moleScore').textContent=moleScore;const h=document.querySelector('[data-hole="'+i+'"]');if(h){h.classList.remove('mole-active');h.textContent='✨'}moleIndex=-1}
-function finishMoleGame(){clearInterval(moleTick);clearInterval(moleMove);moleTick=null;moleMove=null;moleSeconds=0;document.getElementById('moleTime').textContent='0';const result=document.getElementById('moleResult');if(result)result.textContent='时间到！你打中了 '+moleScore+' 只地鼠。'}
-function filePicked(input){if(!input.files.length)return;const f=input.files[0],isText=/\.(txt|md|text)$/i.test(f.name);document.getElementById('fileLabel').textContent='已选择：'+f.name;const title=f.name.replace(/\.[^.]+$/,'');if(!document.getElementById('noteTitle').value)document.getElementById('noteTitle').value=title;if(isText){selectedDocument=null;f.text().then(t=>{document.getElementById('notes').value=t;toast('文本已读入，点“整理并保存”即可免费制作复习卡')}).catch(()=>toast('读取失败，请复制文字粘贴'))}else{selectedDocument=f;toast('此文件需要连接 DeepSeek；也可复制文字到下方免费整理')}}
-function fillDemoNote(){document.getElementById('noteTitle').value='复习方法示例';document.getElementById('noteCourse').value='学习方法';document.getElementById('notes').value='主动回忆：合上资料，试着自己说出刚学过的内容，能帮助发现记忆缺口。\n\n间隔复习：把复习安排在学习后的不同时间点，有助于减少遗忘。\n\n错题复盘：记录错误原因和正确思路，下次先回忆思路再重新作答。';document.getElementById('notes').focus();toast('已填入示例，点“免费整理并保存”体验') }
-async function testAI(){const endpoint=document.getElementById('aiEndpoint').value.trim().replace(/\/$/,''),token=document.getElementById('aiToken').value.trim();if(!endpoint||!token){toast('先填写 Worker 地址和访问码');return}try{const r=await fetch(endpoint+'/health',{headers:{'Authorization':'Bearer '+token}}),d=await r.json();if(!r.ok||!d.configured)throw new Error(d.error||'服务还没完成配置');localStorage.setItem('keban-ai-endpoint',endpoint);localStorage.setItem('keban-ai-token',token);toast('已连接 DeepSeek，可以开始整理笔记')}catch(e){toast('连接失败：'+(e.message||'请检查地址和访问码'))}}
-async function processNotes(useAI=false){
- const txt=document.getElementById('notes').value.trim(),file=selectedDocument;
- if(!txt&&!file){toast('先粘贴笔记，或选择一个文件');return}
- if(file&&!useAI){toast('此文件需连接 DeepSeek，可能产生费用；也可复制文字后免费整理');return}
- const chunks=txt?txt.split(/\n\s*\n|\n|(?<=[。！？；])\s*/u).map(s=>s.trim()).filter(s=>s.length>=8).slice(0,30):[];
- if(!file&&!chunks.length){toast('内容太短，建议每个知识点至少写一句话');return}
- const title=document.getElementById('noteTitle').value.trim()||(file?file.name.replace(/\.[^.]+$/,''):chunks[0].slice(0,18)),course=document.getElementById('noteCourse').value.trim()||'未分类';let ai=null;
- if(useAI){
-  const endpoint=document.getElementById('aiEndpoint').value.trim(),token=document.getElementById('aiToken').value.trim();if(!endpoint||!token){document.getElementById('aiSettings').open=true;toast('展开上方“连接 DeepSeek AI”进行设置');return}
-  localStorage.setItem('keban-ai-endpoint',endpoint);localStorage.setItem('keban-ai-token',token);toast(file?'正在上传并解析文档…':'正在请求 DeepSeek 整理笔记…');
-  try{let options;if(file){const form=new FormData();form.append('file',file,file.name);form.append('title',title);form.append('course',course);options={method:'POST',headers:{'Authorization':'Bearer '+token},body:form}}else options={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text:txt,title,course})};const res=await fetch(endpoint.replace(/\/$/,'')+(file?'/summarize-file':'/summarize'),options),data=await res.json();if(!res.ok)throw new Error(data.error||'AI 服务暂时不可用');ai=data}catch(e){toast('整理失败：'+e.message);return}
- }
- const flashcards=Array.isArray(ai?.flashcards)&&ai.flashcards.length?ai.flashcards:chunks.map((a,i)=>({question:`回忆「${title}」的第 ${i+1} 个知识点`,answer:a}));
- const note={id:editingId||Date.now(),title,course,text:txt||(file?`文件：${file.name}`:''),fileName:file?.name||'',created:new Date().toLocaleDateString('zh-CN'),summary:ai?.summary||'',keyPoints:Array.isArray(ai?.key_points)?ai.key_points:[],quiz:Array.isArray(ai?.quiz)?ai.quiz:[],cards:flashcards.slice(0,30).map(c=>({q:String(c.question||c.q||`回忆「${title}」的知识点`),a:String(c.answer||c.a||''),known:false,dueAt:Date.now()}))};
- if(editingId){const ix=library.findIndex(n=>n.id===editingId);if(ix>=0)library[ix]=note;editingId=null}else library.unshift(note);
- selectedDocument=null;saveLibrary();document.getElementById('notes').value='';document.getElementById('noteTitle').value='';document.getElementById('file').value='';document.getElementById('fileLabel').textContent='选 .txt、PDF、Word、PPT 或图片';startReview(note.id);toast(`已保存笔记：${note.cards.length} 张记忆卡`)
+/* ============ 设计令牌 ============ */
+:root{
+  --bg:#f6f8f6; --bg-soft:#eef4f0; --panel:#ffffff; --panel-2:#fbfdfb;
+  --ink:#14282b; --body:#3d5450; --muted:#617773; --faint:#8ba09b;
+  --line:#e2eae6; --line-strong:#cfdcd6;
+  --brand:#1f776b; --brand-ink:#15645a; --brand-soft:#e4f2ec;
+  --amber:#b8742b; --amber-soft:#fdf2e2;
+  --danger:#b2463c; --danger-soft:#fdeeea;
+  --shadow:0 1px 2px rgba(20,40,43,.04), 0 12px 32px rgba(20,40,43,.06);
+  --shadow-lg:0 2px 6px rgba(20,40,43,.05), 0 24px 60px rgba(20,40,43,.10);
+  --r:16px; --r-sm:10px; --r-lg:22px;
+  --ff:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
 }
-function startReview(id){activeNote=library.find(n=>n.id===id)||null;activeCards=activeNote?(activeNote.cards||[]).filter(c=>(c.dueAt||0)<=Date.now()):[];activeCard=0;revealed=false;renderReview();switchView('review')}
-function renderReview(){const box=document.getElementById('reviewCard'),actions=document.getElementById('cardActions');const notesBox=document.getElementById('savedNotes');const total=library.reduce((n,x)=>n+x.cards.length,0),known=library.reduce((n,x)=>n+x.cards.filter(c=>c.known).length,0),due=library.reduce((n,x)=>n+x.cards.filter(c=>(c.dueAt||0)<=Date.now()).length,0);document.getElementById('cardCount').textContent=`${total} 张 · 今日待复习 ${due} 张`;document.getElementById('mastery').textContent=total?`${Math.round(known/total*100)}%`:'0%';notesBox.innerHTML=library.length?'<div class="panelhead" style="margin:10px 0 6px"><h3>已保存的笔记</h3><div><button class="textbtn" onclick="document.getElementById(\'backupFile\').click()">导入备份</button> <button class="textbtn" onclick="exportNotes()">导出备份</button></div></div>'+library.map(n=>`<div class="note-row saved-note-row" data-search="${esc((n.course+' '+n.title).toLowerCase())}"><span class="note-tag">${esc(n.course)}</span><button class="textbtn note-title" style="text-align:left" onclick="startReview(${n.id})">${esc(n.title)}</button><span class="note-date">${n.cards.length} 张</span><button class="textbtn" onclick="editNote(${n.id})">编辑</button><button class="textbtn" onclick="deleteNote(${n.id})">删除</button></div>`).join(''):'';filterSavedNotes(document.getElementById('searchNotes')?.value||'');if(!activeNote||!activeNote.cards.length){box.className='empty-note';box.textContent=library.length?'选择一份笔记开始复习。':'还没有自己的记忆卡。先导入一份笔记，课伴会按段落帮你拆成复习卡。';actions.style.display='none';return}if(activeCard>=activeCards.length){box.className='';box.style.cssText='background:#f4f8f5;padding:18px;border-radius:12px;line-height:1.8;font-size:13px';box.innerHTML=activeCards.length?`<b>这组卡片复习完啦！</b><br>今天完成 ${activeCards.length} 张。<br>${activeNote.summary?`<div class="callout">${esc(activeNote.summary)}</div>`:''}${activeNote.keyPoints.length?`<b>关键考点</b><ul>${activeNote.keyPoints.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${activeNote.quiz.length?`<button class="primary" onclick="startQuiz(${activeNote.id})">开始 ${activeNote.quiz.length} 道小测　→</button>`:''}`:`<b>今天的复习完成啦！</b><br>这份笔记当前没有到期卡片。明天再来复习。`;actions.style.display='none';return}const card=activeCards[activeCard];box.className='';box.style.cssText='background:#f4f8f5;padding:18px;border-radius:12px;line-height:1.8;font-size:13px;cursor:pointer';box.innerHTML=`<div style="font-size:10px;color:#83958e;margin-bottom:7px">${esc(activeNote.course)} · ${activeCard+1} / ${activeCards.length}</div><strong>${revealed?'参考答案':'试着先回忆，再点卡片翻面'}</strong><div style="margin-top:8px">${esc(revealed?card.a:card.q)}</div>`;box.onclick=()=>{revealed=!revealed;renderReview()};actions.style.display='flex'}
-function rateCard(known){if(!activeNote)return;const card=activeCards[activeCard];card.known=known;const gap=known?([1,3,7,14][Math.min(card.streak||0,3)]):1;card.streak=known?(card.streak||0)+1:0;card.dueAt=Date.now()+gap*86400000;saveLibrary();activeCard++;revealed=false;renderReview()}
-function deleteNote(id){library=library.filter(n=>n.id!==id);if(activeNote?.id===id)activeNote=null;saveLibrary();renderReview();toast('笔记已从此浏览器删除')}
-let editingId=null,quizIndex=0,quizScore=0;
-function editNote(id){const n=library.find(x=>x.id===id);if(!n)return;editingId=id;document.getElementById('noteTitle').value=n.title;document.getElementById('noteCourse').value=n.course;selectedDocument=null;if(n.fileName){document.getElementById('notes').value='';document.getElementById('file').value='';document.getElementById('fileLabel').textContent=`请重新选择原文件：${n.fileName}`}else document.getElementById('notes').value=n.text;switchView('upload');toast(n.fileName?'重新选择原文件并再次整理，会替换这份笔记':'编辑后重新整理会替换这份笔记')}
-function exportNotes(){const blob=new Blob([JSON.stringify(library,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='课伴笔记备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('备份文件已下载到设备')}
-function filterSavedNotes(q){const needle=String(q||'').trim().toLowerCase();document.querySelectorAll('.saved-note-row').forEach(row=>row.style.display=row.dataset.search.includes(needle)?'flex':'none')}
-async function importNotes(input){const f=input.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed))throw new Error();const normalized=parsed.filter(n=>n&&typeof n.title==='string'&&Array.isArray(n.cards)).map(n=>({...n,id:Date.now()+Math.random(),keyPoints:n.keyPoints||[],quiz:n.quiz||[],cards:n.cards.map(c=>({q:String(c.q||c.question||''),a:String(c.a||c.answer||''),known:!!c.known,streak:Number(c.streak)||0,dueAt:Number(c.dueAt)||Date.now()}))}));library=[...normalized,...library];saveLibrary();renderReview();toast(`已导入 ${normalized.length} 份笔记`)}catch{toast('备份文件格式不正确')}input.value=''}
-function startQuiz(id){activeNote=library.find(n=>n.id===id);quizIndex=0;quizScore=0;showQuiz()}
-function showQuiz(){const box=document.getElementById('reviewCard'),actions=document.getElementById('cardActions'),qs=activeNote?.quiz||[];actions.style.display='none';if(quizIndex>=qs.length){box.innerHTML=`<b>测验完成：${quizScore} / ${qs.length}</b><br>成绩只用于帮你检查记忆，不影响笔记内容。<br><button class="primary" style="margin-top:12px" onclick="renderReview()">返回记忆卡　→</button>`;return}const q=qs[quizIndex];box.innerHTML=`<div style="font-size:10px;color:#83958e">${quizIndex+1} / ${qs.length}　·　小测</div><strong style="display:block;margin:9px 0">${esc(q.question||'请根据笔记回答')}</strong>${(q.options||[]).map((o,i)=>`<button class="quizopt" onclick="answerQuiz(${i})">${esc(o)}</button>`).join('')}<div id="quizFeedback"></div>`}
-function answerQuiz(i){const q=activeNote.quiz[quizIndex],right=Number(q.answer_index)===i;if(right)quizScore++;const feedback=document.getElementById('quizFeedback');feedback.innerHTML=`<div class="callout">${right?'答对了。':'再回忆一下。'} ${esc(q.explanation||'')}</div><button class="primary" onclick="quizIndex++;showQuiz()">${quizIndex===activeNote.quiz.length-1?'查看结果':'下一题'}　→</button>`;document.querySelectorAll('#reviewCard .quizopt').forEach((b,j)=>{b.disabled=true;if(j===Number(q.answer_index))b.classList.add('correct');else if(j===i)b.classList.add('wrong')})}
-async function digestHex(value){const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));return [...bytes].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
-function unb64(s){const raw=atob(s);return Uint8Array.from(raw,c=>c.charCodeAt(0))}
-async function syncCloud(mode){
- const endpoint=(document.getElementById('aiEndpoint').value||localStorage.getItem('keban-ai-endpoint')||'').trim().replace(/\/$/,''),secret=document.getElementById('syncSecret').value;
- if(!endpoint||secret.length<16){toast('先部署并填写 Worker 地址；同步密钥至少 16 个字符');return}
- localStorage.setItem('keban-ai-endpoint',endpoint);
- const questions={push:'将把此浏览器的全部笔记加密后上传，并覆盖云端备份。继续吗？',pull:'将用云端备份覆盖此浏览器里的全部笔记。建议先导出本机备份。继续吗？',delete:'确定删除此同步密钥对应的云端备份吗？本机笔记不受影响。'};
- if(!confirm(questions[mode]))return;
- try{
-  const auth=await digestHex('keban-auth:'+secret);
-  if(mode==='delete'){
-   const response=await fetch(endpoint+'/sync',{method:'DELETE',headers:{'Authorization':'Bearer '+auth}}),result=await response.json();
-   if(!response.ok)throw new Error(result.error||'删除失败');toast('云端备份已删除');return;
-  }
-  if(mode==='push'){
-   const rawKey=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('keban-encryption:'+secret)),key=await crypto.subtle.importKey('raw',rawKey,{name:'AES-GCM'},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(library))));
-   const response=await fetch(endpoint+'/sync',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+auth},body:JSON.stringify({iv:b64(iv),ciphertext:b64(cipher)})}),result=await response.json();if(!response.ok)throw new Error(result.error||'上传失败');toast('加密备份已上传');return;
-  }
-  const response=await fetch(endpoint+'/sync',{headers:{'Authorization':'Bearer '+auth}});if(response.status===404)throw new Error('云端还没有备份，请先从另一台设备上传');const result=await response.json();if(!response.ok)throw new Error(result.error||'下载失败');
-  const rawKey=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('keban-encryption:'+secret)),key=await crypto.subtle.importKey('raw',rawKey,{name:'AES-GCM'},false,['decrypt']),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(result.iv)},key,unb64(result.ciphertext)),parsed=JSON.parse(new TextDecoder().decode(plain));if(!Array.isArray(parsed))throw new Error('云端数据格式不正确');
-  library=parsed.filter(n=>n&&Array.isArray(n.cards)).map(n=>({...n,keyPoints:n.keyPoints||[],quiz:n.quiz||[],cards:n.cards.map(c=>({...c,known:!!c.known,streak:Number(c.streak)||0,dueAt:Number(c.dueAt)||Date.now()}))}));saveLibrary();activeNote=null;activeCards=[];renderReview();toast(`已恢复 ${library.length} 份加密笔记`);
- }catch(e){toast('同步失败：'+(e.message||'请检查网络和同步密钥'))}
+html[data-theme="dark"]{
+  --bg:#0f1817; --bg-soft:#152220; --panel:#172321; --panel-2:#1b2926;
+  --ink:#eaf2ef; --body:#c2d2ce; --muted:#93a8a3; --faint:#7a8f8a;
+  --line:#26332f; --line-strong:#33443f;
+  --brand:#63c2a8; --brand-ink:#8ad6c0; --brand-soft:#1b322e;
+  --amber:#e0a45f; --amber-soft:#2c2419;
+  --danger:#e08379; --danger-soft:#2e1d1b;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.28);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.35), 0 24px 60px rgba(0,0,0,.4);
 }
-document.getElementById('aiEndpoint').value=localStorage.getItem('keban-ai-endpoint')||'';document.getElementById('aiToken').value=localStorage.getItem('keban-ai-token')||'';
-let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installApp').style.display='inline-block'});document.getElementById('installApp').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installApp').style.display='none'});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-renderReview();renderHomeNotes();renderStudyTasks();paintFocusTimer();updateFocusSummary();renderHomeStats();
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));document.getElementById('taskText').addEventListener('keydown',e=>{if(e.key==='Enter')addStudyTask()});
-</script></body></html>
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    --bg:#0f1817; --bg-soft:#152220; --panel:#172321; --panel-2:#1b2926;
+    --ink:#eaf2ef; --body:#c2d2ce; --muted:#93a8a3; --faint:#7a8f8a;
+    --line:#26332f; --line-strong:#33443f;
+    --brand:#63c2a8; --brand-ink:#8ad6c0; --brand-soft:#1b322e;
+    --amber:#e0a45f; --amber-soft:#2c2419;
+    --danger:#e08379; --danger-soft:#2e1d1b;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.28);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.35), 0 24px 60px rgba(0,0,0,.4);
+  }
+}
 
+/* ============ 基础 ============ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--body);font-family:var(--ff);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.3;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.03em}
+h2{font-size:clamp(20px,2.6vw,26px)}
+h3{font-size:16px}
+p{margin:0}
+a{color:var(--brand);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:1.75}
+::placeholder{color:var(--faint)}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ 顶部导航 ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:.01em;flex:none}
+.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,var(--brand),var(--brand-ink));color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(31,119,107,.28)}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--faint);letter-spacing:.12em}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav button{padding:9px 14px;border-radius:99px;font-size:13.5px;color:var(--muted);font-weight:600;transition:.15s;white-space:nowrap}
+.nav button:hover{background:var(--brand-soft);color:var(--brand-ink)}
+.nav button.on{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,119,107,.22)}
+.topbar-tools{display:flex;align-items:center;gap:8px;margin-left:8px}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:15px;color:var(--muted)}
+.icon-btn:hover{color:var(--brand);border-color:var(--line-strong)}
+
+/* ============ 视图 ============ */
+.view{display:none;padding:34px 0 64px}
+.view.on{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+
+/* ============ 首页 ============ */
+.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:34px;align-items:center;padding:12px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.hero h1{margin-bottom:16px}
+.hero-sub{font-size:16px;line-height:1.85;color:var(--body);max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 20px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0;font-size:13px;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust li::before{content:"✓";color:var(--brand);font-weight:800;font-size:12px}
+
+/* 主视觉：卡片堆 */
+.hero-art{position:relative;height:360px}
+.stack{position:absolute;inset:0}
+.fcard{
+  position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px 22px 24px;box-shadow:var(--shadow-lg);width:250px;
+}
+.fcard.tilt-a{transform:rotate(-3.5deg);top:4px;left:0;z-index:2}
+.fcard.tilt-b{transform:rotate(3.5deg);top:186px;left:118px;z-index:1}
+.fcard .fc-tag{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.08em}
+.fcard .fc-q{font-size:15px;font-weight:700;color:var(--ink);margin:8px 0 10px;line-height:1.5}
+.fcard .fc-a{font-size:13px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line-strong);padding-top:9px}
+.fcard .fc-line{height:7px;border-radius:6px;background:var(--line);margin:7px 0}
+.fcard .fc-line.short{width:62%}
+.fc-stats{display:flex;gap:18px;margin:12px 0 6px}
+.fc-stats b{display:block;font-size:18px;color:var(--ink);line-height:1.2}
+.fc-stats span{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.spark{position:absolute;right:-6px;top:6px;width:56px;height:56px;border-radius:50%;background:var(--amber-soft);color:var(--amber);display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)}
+.due-pill{position:absolute;left:-4px;bottom:-14px;z-index:3;display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;color:var(--muted);box-shadow:var(--shadow)}
+.due-pill b{color:var(--brand)}
+
+/* 三步 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;text-align:left;transition:.18s;display:block}
+.step:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+.step .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:800;margin-bottom:10px}
+.step b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.step span.desc{display:block;font-size:13px;color:var(--muted);line-height:1.65}
+
+/* 区块标题 */
+.block{margin-top:46px}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.block-head h2{font-size:20px}
+.block-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.link{font-size:13px;font-weight:700;color:var(--brand)}
+
+/* 统计 */
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat b em{font-size:13px;font-style:normal;color:var(--muted);margin-left:2px;font-weight:600}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* 特性 */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.feature .fi{width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:16px;margin-bottom:10px}
+.feature b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* 场景 */
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scene{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+.scene .label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
+.scene b{display:block;font-size:15px;color:var(--ink);margin:6px 0 6px}
+.scene p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* 隐私条 */
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:var(--r);padding:18px 20px;margin-top:34px}
+.notice .ni{font-size:20px;line-height:1.4}
+.notice b{display:block;color:var(--brand-ink);font-size:14px;margin-bottom:3px}
+.notice p{font-size:13px;color:var(--body);line-height:1.7}
+
+/* ============ 通用面板/按钮 ============ */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.panel-head h3{font-size:15px}
+.panel-head span{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:11px;font-size:14px;font-weight:700;transition:.16s;border:1px solid transparent;white-space:nowrap}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,119,107,.24)}
+.btn.primary:hover{background:var(--brand-ink);transform:translateY(-1px)}
+.btn.ghost{background:var(--panel);border-color:var(--line-strong);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand-ink)}
+.btn.quiet{background:transparent;color:var(--muted);min-height:36px;padding:0 10px;font-size:13px;font-weight:600}
+.btn.quiet:hover{color:var(--brand);background:var(--brand-soft)}
+.btn.danger{color:var(--danger)}
+.btn.sm{min-height:36px;padding:0 13px;font-size:13px;border-radius:9px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.7}
+.mono{font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:38px 18px;color:var(--muted);font-size:14px;line-height:1.9}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.empty p{font-size:13.5px;color:var(--muted);max-width:30em;margin:0 auto}
+.empty .btn{margin-top:14px;display:inline-flex}
+
+/* ============ 笔记页 ============ */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h1{font-size:clamp(24px,3.2vw,32px)}
+.page-head p{font-size:14px;color:var(--muted);margin-top:6px;max-width:44em}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input{flex:1 1 220px;min-width:0}
+.toolbar select{flex:0 0 auto;width:auto;min-width:130px}
+.note-list{display:grid;gap:10px}
+.note-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:.16s}
+.note-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow)}
+.note-main{min-width:0}
+.note-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:11.5px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:6px;padding:2px 8px}
+.tag.due{color:var(--amber);background:var(--amber-soft)}
+.note-title{font-size:15px;font-weight:700;color:var(--ink);margin:0;overflow-wrap:anywhere}
+.note-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.note-actions{display:flex;gap:4px;flex-shrink:0}
+.data-tools{margin-top:18px}
+
+/* ============ 编辑页 ============ */
+.editor-banner{display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--ink);border-radius:12px;padding:11px 15px;margin-bottom:16px;font-size:13.5px}
+.editor-banner.on{display:flex}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.field{display:block}
+.field span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.drop{border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--panel-2);padding:22px;text-align:center;margin-bottom:14px}
+.drop b{display:block;font-size:14px;color:var(--ink);margin:6px 0 4px}
+.drop p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.drop .btn{margin-top:10px}
+.drop input[type=file]{display:none}
+.counter{font-size:12px;color:var(--faint)}
+
+/* ============ 复习页 ============ */
+.review-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:16px;align-items:start}
+.progress{height:7px;border-radius:99px;background:var(--bg-soft);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-bottom:16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-ink));border-radius:99px;transition:width .3s}
+.quiz-card{min-height:180px;display:flex;flex-direction:column;justify-content:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;transition:.16s}
+.quiz-card:hover{border-color:var(--brand)}
+.quiz-card .meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+.quiz-card .q{font-size:17px;font-weight:700;color:var(--ink);line-height:1.6}
+.quiz-card .a{font-size:14.5px;color:var(--body);line-height:1.8;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-strong)}
+.quiz-card .state{font-size:12px;color:var(--brand);font-weight:700;margin-bottom:8px}
+.card-actions{display:none;gap:10px;margin-top:14px}
+.card-actions.on{display:flex}
+.card-actions .btn{flex:1}
+.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p,0)*1%),var(--line) 0);display:grid;place-items:center;position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--panel)}
+.ring b{position:relative;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ring-wrap{display:flex;align-items:center;gap:16px}
+.ring-wrap dl{margin:0;display:grid;grid-template-columns:auto auto;gap:7px 12px;font-size:12.5px;color:var(--muted);align-items:baseline}.ring-wrap dl br{display:none}
+.ring-wrap dt{display:inline;color:var(--faint)}
+.ring-wrap dd{display:inline;margin:0;color:var(--ink);font-weight:700}
+.pick-list{display:grid;gap:6px;margin-top:4px}
+.pick{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:9px;font-size:13px;color:var(--body)}
+.pick:hover{background:var(--bg-soft)}
+.pick.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:700}
+.pick .cnt{margin-left:auto;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:10px}
+.bars .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;position:relative}
+.bars .bar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:18px;background:var(--bg-soft);border-radius:6px;opacity:.75}
+.bars .bar i{position:relative;z-index:1;display:block;width:100%;background:var(--brand-soft);border-radius:5px 5px 3px 3px;min-height:3px}
+.bars .bar.today i{background:var(--brand)}
+.bars .bar em{font-size:10.5px;font-style:normal;color:var(--faint)}
+
+/* ============ 专注页 ============ */
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.clock{font-size:clamp(52px,9vw,72px);font-weight:800;letter-spacing:-.04em;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1;margin:18px 0 2px}
+.mode{text-align:center;font-size:13px;color:var(--muted);margin-bottom:18px}
+.timer-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.timer-row select{width:auto;min-width:112px}
+.todo-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.todo-form #taskText,.todo-form button{grid-column:1/-1}
+.task-item{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.task-item input[type=checkbox]{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--brand)}
+.task-name{font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.task-item.done .task-name{text-decoration:line-through;color:var(--faint);font-weight:500}
+.task-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+.badge-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;background:var(--amber-soft);color:var(--amber)}
+.badge.locked{background:var(--bg-soft);color:var(--faint);font-weight:500}
+
+/* ============ 游戏 ============ */
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.game-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;transition:.16s;min-height:132px}
+.game-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+.game-card .ge{font-size:24px;display:block;margin-bottom:8px}
+.game-card b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.game-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.game-board{min-height:170px}
+.game-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.game-choices .game-card{min-height:96px;text-align:center;padding:14px}
+.result-box{background:var(--brand-soft);border-radius:10px;padding:13px 15px;font-size:14px;color:var(--body);line-height:1.75;margin:12px 0}
+.zone{width:100%;min-height:150px;border-radius:14px;font-size:18px;font-weight:800;display:grid;place-items:center;margin:14px 0;border:1px solid var(--line)}
+.zone.idle{background:var(--bg-soft);color:var(--body)}
+.zone.wait{background:#e8a9a2;color:#4a1f1c;border-color:#e8a9a2}
+.zone.go{background:#78c995;color:#12371f;border-color:#78c995}
+.mole-grid{display:grid;grid-template-columns:repeat(3,minmax(68px,96px));gap:10px;margin:14px 0}
+.hole{aspect-ratio:1;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);font-size:24px;display:grid;place-items:center;touch-action:manipulation}
+.hole.live{background:var(--brand-soft);border-color:var(--brand);font-size:34px}
+.ttt{display:grid;grid-template-columns:repeat(3,72px);gap:7px;margin:16px 0}
+.ttt button{height:72px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line);font-size:28px;font-weight:800;color:var(--brand-ink)}
+.ttt button:hover{background:var(--brand-soft)}
+.guess{display:flex;gap:8px;max-width:420px;margin:14px 0}
+.guess input{flex:1;min-width:0}
+
+/* ============ 关于页 ============ */
+.about-hero{background:linear-gradient(150deg,#1f776b 0%,#124f47 100%);color:#fff;border-radius:var(--r-lg);padding:34px 32px;margin-bottom:20px}
+.about-hero h1{color:#fff;font-size:clamp(24px,3.4vw,34px)}
+.about-hero p{color:rgba(255,255,255,.86);font-size:14.5px;line-height:1.85;max-width:44em;margin-top:10px}
+.about-hero .row{margin-top:18px}
+.about-hero .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.prose{font-size:14.5px;line-height:1.9;color:var(--body)}
+.prose p+p{margin-top:12px}
+.prose b{color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:8px;overflow:hidden}
+details.faq summary{cursor:pointer;padding:15px 18px;font-size:14px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--muted);font-weight:800}
+details.faq[open] summary::after{content:"−"}
+details.faq .body{padding:0 18px 16px;font-size:13.5px;line-height:1.85;color:var(--muted)}
+.kbd{display:inline-block;min-width:24px;text-align:center;padding:2px 7px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;font-size:12px;color:var(--ink);background:var(--panel-2);font-family:ui-monospace,monospace}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13.5px;color:var(--muted)}
+.kv dt{color:var(--faint)}
+.kv dd{margin:0;color:var(--ink)}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{padding:0 0 16px 20px;border-left:2px solid var(--line);position:relative;font-size:13.5px;color:var(--muted);line-height:1.75}
+.timeline li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.timeline b{display:block;color:var(--ink);font-size:14px}
+footer.foot{border-top:1px solid var(--line);padding:22px 0 30px;font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ============ Toast ============ */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#16302c;color:#fff;border-radius:11px;padding:12px 16px;font-size:13.5px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg);opacity:0;transition:.25s;z-index:90;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast button{color:#8fe0c6;font-weight:800;font-size:13px;white-space:nowrap}
+
+/* ============ 笔记详情 ============ */
+.detail-grid{display:grid;grid-template-columns:1.45fr .95fr;gap:16px;align-items:start}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.detail-body{font-size:14.5px;line-height:1.95;color:var(--body);margin-top:14px}
+.detail-body p+p{margin-top:12px}
+.detail-body p{white-space:pre-wrap}
+.keypoints{list-style:none;padding:0;margin:6px 0 0}
+.keypoints li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--body);margin-bottom:6px}
+.keypoints li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.card-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.cr-q{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.6;overflow-wrap:anywhere}
+.cr-a{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:3px;overflow-wrap:anywhere}
+.cr-actions{display:flex;gap:2px;flex-shrink:0;padding-top:1px}
+.mini{font-size:12px;font-weight:700;color:var(--muted);padding:4px 7px;border-radius:7px}
+.mini:hover{background:var(--brand-soft);color:var(--brand)}
+.mini.danger:hover{background:var(--danger-soft);color:var(--danger)}
+
+/* ============ 弹层 ============ */
+.modal{position:fixed;inset:0;background:rgba(10,22,20,.46);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}
+.modal.on{display:flex}
+.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:520px;max-height:86vh;overflow:auto;padding:22px;box-shadow:var(--shadow-lg)}
+.modal-card.wide{max-width:620px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-head h3{font-size:16px}
+.modal .field{margin-bottom:12px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.set-row:first-of-type{border-top:0}
+.set-row b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+.set-row span.desc{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.seg{display:inline-flex;background:var(--bg-soft);border-radius:9px;padding:3px;gap:2px;flex-shrink:0}
+.seg button{padding:6px 11px;border-radius:7px;font-size:12.5px;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--brand);color:#072e27;font-weight:700}
+.searchbox{display:flex;align-items:center;gap:10px;border:1px solid var(--line-strong);border-radius:11px;padding:0 12px;margin-bottom:12px}
+.searchbox input{border:0;background:none;padding:12px 0;min-height:auto}
+.searchbox input:focus{outline:none}
+.sr-item{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px}
+.sr-item{border-bottom:1px solid var(--line);border-radius:0}
+.sr-item:last-child{border-bottom:0}
+.sr-item:hover{background:var(--brand-soft)}
+.sr-item b{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
+.sr-item span{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* ============ 学习报告 ============ */
+.report-grid{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:12px;align-items:stretch}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:24px;gap:5px;margin:12px 0 8px}
+.heat i{height:100%;border-radius:4px;background:var(--bg-soft);display:block;box-shadow:inset 0 0 0 1px var(--line)}
+.heat i[data-l="1"]{background:color-mix(in srgb,var(--brand) 22%,var(--bg-soft))}
+.heat i[data-l="2"]{background:color-mix(in srgb,var(--brand) 42%,var(--bg-soft))}
+.heat i[data-l="3"]{background:color-mix(in srgb,var(--brand) 66%,var(--bg-soft))}
+.heat i[data-l="4"]{background:var(--brand)}
+.dist{display:grid;gap:11px;margin-top:14px}
+.dist-row{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:12.5px;color:var(--muted)}
+.dist-row b{color:var(--ink);font-weight:600;font-size:12.5px}
+.dist-bar{grid-column:1/-1;height:7px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.dist-bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.big-num{font-size:34px;font-weight:800;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.goalbar{margin-top:16px}
+.goalbar .row{justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.goalbar b{color:var(--ink);font-variant-numeric:tabular-nums}
+html.no-motion *{animation:none!important;transition:none!important}
+
+/* ============ 响应式 ============ */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:8px}
+  .hero-art{height:260px;margin-top:6px;transform:scale(.92);transform-origin:top left}
+  .feature-grid,.scene-grid,.game-grid{grid-template-columns:1fr 1fr}
+  .review-grid,.focus-grid,.two-col{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:1fr 1fr}
+  .nav button{padding:8px 11px;font-size:13px}
+  .brand small{display:none}
+}
+@media (max-width:720px){
+  body{font-size:15px}
+  .topbar{background:var(--panel);backdrop-filter:none}
+  .topbar-in{height:58px;gap:10px}
+  .nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:0;z-index:60;box-shadow:0 -6px 24px rgba(20,40,43,.06)}
+  .nav button{border-radius:9px;padding:8px 2px;font-size:11px;text-align:center}
+  .topbar-tools{margin-left:auto}
+  .view{padding:22px 0 calc(96px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 16px}
+  .statgrid{grid-template-columns:1fr 1fr}
+  .report-grid{grid-template-columns:1fr}
+  .steps,.feature-grid,.scene-grid,.game-grid{grid-template-columns:1fr}
+  .editor-grid,.todo-form{grid-template-columns:1fr}
+  .note-card{grid-template-columns:1fr;gap:10px}
+  .note-actions{justify-content:flex-start;border-top:1px solid var(--line);padding-top:8px}
+  .hero-art{transform:scale(.86)}
+  .about-hero{padding:24px 20px}
+  .game-choices{grid-template-columns:1fr}
+  footer.foot{padding-bottom:90px}
+}
+
+/* 小屏：首屏卡片改为纵向排列，避免叠压 */
+@media (max-width:760px){
+  .hero-art{display:block;height:auto;margin-top:22px;transform:none}
+  .hero-art .stack{position:static;inset:auto;display:flex;flex-direction:column;gap:12px}
+  .hero-art .fcard{position:static;width:100%;max-width:none;transform:none}
+  .hero-art .due-pill{position:static;align-self:flex-start;margin-top:2px}
+  .hero-art .spark{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/home" aria-label="课伴首页">
+      <span class="brandmark" aria-hidden="true">课</span>
+      <span>课伴<small>KEBAN · 学习助手</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <button data-view="home" class="on">首页</button>
+      <button data-view="notes">我的笔记</button>
+      <button data-view="review">记忆卡</button>
+      <button data-view="focus">专注</button>
+      <button data-view="about">关于</button>
+    </nav>
+    <div class="topbar-tools">
+      <button id="installApp" class="btn ghost sm" style="display:none">安装到桌面</button>
+      <button class="icon-btn" id="searchBtn" aria-label="搜索笔记和卡片" title="搜索（Ctrl/⌘ + K）"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" id="setBtn" aria-label="打开设置" title="设置"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.6 12H2.4M21.6 12h-2.2M6.7 6.7L5.1 5.1M18.9 18.9l-1.6-1.6M6.7 17.3l-1.6 1.6M18.9 5.1l-1.6 1.6"/></svg></button>
+      <button class="icon-btn" id="themeBtn" aria-label="切换深色模式" title="切换主题"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 视图：首页 ============ -->
+<section class="view on" id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">课堂笔记 · 记忆卡 · 复习计划</p>
+      <h1>把一节课，<br>变成能复习的东西</h1>
+      <p class="hero-sub">粘贴课堂笔记，自动拆成问答记忆卡，按遗忘曲线安排下次复习。不需要注册，笔记只留在你自己的设备上，断网也能用。</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="openEditor()">＋ 整理一份笔记</button>
+        <button class="btn ghost" onclick="loadDemo()">载入示例体验</button>
+      </div>
+      <ul class="trust">
+        <li>无需注册</li><li>数据本机</li><li>可离线使用</li><li>AI 完全可选</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="stack">
+        <div class="fcard tilt-a">
+          <p class="fc-tag">化工原理 · 第 3 张</p>
+          <p class="fc-q">为什么离心泵启动前要先灌泵？</p>
+          <p class="fc-a">点击卡片查看答案</p>
+        </div>
+        <div class="fcard tilt-b">
+          <p class="fc-tag">今天待复习 12 张</p>
+          <div class="fc-stats"><div><b>12</b><span>今天</span></div><div><b>5</b><span>明天</span></div><div><b>31</b><span>本周</span></div></div>
+          <p class="fc-a" style="border:0;padding-top:4px">已掌握 68% · 明天还有 5 张</p>
+        </div>
+        <span class="spark">✦</span>
+        <p class="due-pill"><b>1 · 2 · 4 · 7</b> 天后再次提醒</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <button class="step" onclick="openEditor()">
+      <span class="num">1</span>
+      <b>记下来</b>
+      <span class="desc">粘贴文字，或导入 TXT / Markdown；内容太长也可以分几次整理。</span>
+    </button>
+    <button class="step" onclick="openEditor()">
+      <span class="num">2</span>
+      <b>拆成卡</b>
+      <span class="desc">按段落切成问答卡，问题答案都能改；连 AI 也能一键提炼考点。</span>
+    </button>
+    <button class="step" onclick="go('review')">
+      <span class="num">3</span>
+      <b>按时复习</b>
+      <span class="desc">记住的隔几天再问，没记住的明天再来，越复习越省时间。</span>
+    </button>
+  </div>
+
+  <div class="block">
+    <div class="block-head">
+      <div><h2>今天的学习</h2><p>数据只来自这台设备的浏览器。</p></div>
+      <button class="link" onclick="go('review')">去复习 →</button>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><b id="statNotes">0</b><span>份笔记</span></div>
+      <div class="stat"><b id="statDue">0</b><span>张今天待复习</span></div>
+      <div class="stat"><b id="statMastery">0<em>%</em></b><span>卡片掌握率</span></div>
+      <div class="stat"><b id="statFocus">0<em>分钟</em></b><span>今日专注</span></div>
+    </div>
+    <div class="goalbar">
+      <div class="row"><span>今日复习目标</span><b id="goalText">0 / 20 张</b></div>
+      <div class="progress" aria-hidden="true"><i id="goalFill" style="width:0%"></i></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head">
+      <div><h2>学习报告</h2><p>看到自己什么时候在学、哪门课最重。</p></div>
+      <button class="link" onclick="go('notes')">管理笔记 →</button>
+    </div>
+    <div class="report-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>最近 28 天</h3><span id="heatTotal">共 0 张</span></div>
+        <div class="heat" id="heat"></div>
+        <p class="hint">每格一天，颜色越深复习得越多。右边是今天。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>课程分布</h3><span>按卡片数</span></div>
+        <div class="dist" id="courseDist"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>复习准确率</h3><span>全部记录</span></div>
+        <p class="big-num" id="accuracy">—</p>
+        <p class="hint" id="accuracyNote">还没有复习记录。</p>
+        <div class="progress" aria-hidden="true" style="margin:14px 0 0"><i id="accuracyFill" style="width:0%"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><div><h2>为什么用它</h2><p>不是又一个云笔记，是专门为「记住」设计的一层。</p></div></div>
+    <div class="feature-grid">
+      <div class="feature"><span class="fi">🔁</span><b>按遗忘曲线复习</b><p>1 / 2 / 4 / 7 / 15 / 30 天递进，会的少打扰，不会的多见面。</p></div>
+      <div class="feature"><span class="fi">💾</span><b>完全本机运行</b><p>默认不上传任何内容，没有账号，没有服务器，关掉页面数据也在。</p></div>
+      <div class="feature"><span class="fi">✈️</span><b>断网也能用</b><p>加到手机主屏后像 App 一样打开，地铁、图书馆没信号照样复习。</p></div>
+      <div class="feature"><span class="fi">⏱️</span><b>自带专注与待办</b><p>25 分钟番茄钟和课程待办放在一起，复习前不用再开别的软件。</p></div>
+      <div class="feature"><span class="fi">📤</span><b>数据随时带走</b><p>一键导出 JSON 备份，换设备、换浏览器都能原样恢复。</p></div>
+      <div class="feature"><span class="fi">🔐</span><b>加密云同步（可选）</b><p>自有 Cloudflare Worker + AES-GCM 端到端加密，密钥不上传。</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><div><h2>谁在用它</h2><p>三种最常见的使用方式。</p></div></div>
+    <div class="scene-grid">
+      <div class="scene">
+        <p class="label">期末周</p><b>把整学期压缩成卡片</b>
+        <p>一周内导入十几份笔记，按「今天到期」只刷该刷的，不再从头翻 PPT。</p>
+      </div>
+      <div class="scene">
+        <p class="label">专业课</p><b>步骤和易错点单独成卡</b>
+        <p>实验步骤、公式条件、常见坑拆成独立问题，考前十分钟就能过一遍。</p>
+      </div>
+      <div class="scene">
+        <p class="label">碎片时间</p><b>手机主屏点开就复习</b>
+        <p>通勤路上翻二十张卡，比刷短视频更容易在第二天想起课堂内容。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <span class="ni" aria-hidden="true">🔒</span>
+    <div>
+      <b>你的笔记不会离开这台设备</b>
+      <p>除非你主动点击「AI 整理」或「加密上传」，否则内容只写入浏览器本地存储。清除浏览器数据会一并删除，建议每周导出一次备份。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：我的笔记 ============ -->
+<section class="view" id="notes">
+  <div class="page-head">
+    <div>
+      <h1>我的笔记</h1>
+      <p>所有课程笔记集中在这里，可以搜索、继续复习或修改。笔记默认只保存在当前浏览器。</p>
+    </div>
+    <button class="btn primary" onclick="openEditor()">＋ 添加笔记</button>
+  </div>
+
+  <div class="toolbar">
+    <label class="sr-only" for="noteSearch">搜索笔记</label>
+    <input id="noteSearch" type="search" placeholder="搜索标题、课程或内容…" oninput="renderNotes()">
+    <label class="sr-only" for="courseFilter">按课程筛选</label>
+    <select id="courseFilter" onchange="renderNotes()"><option value="">全部课程</option></select>
+  </div>
+
+  <div id="noteList" class="note-list"></div>
+
+  <div class="panel data-tools">
+    <div class="panel-head"><h3>数据与备份</h3><span id="dataSummary">0 份笔记 · 0 张卡片</span></div>
+    <p class="hint" style="margin-bottom:12px">换设备、换浏览器前请先导出。导入会追加到现有笔记，不会覆盖。</p>
+    <div class="row">
+      <button class="btn ghost sm" onclick="exportNotes()">↓ 导出 JSON 备份</button>
+      <button class="btn ghost sm" onclick="document.getElementById('backupFile').click()">↑ 从备份导入</button>
+      <button class="btn ghost sm" onclick="document.getElementById('mdFile').click()">＋ 导入文本 / Markdown</button>
+      <button class="btn quiet" onclick="toggleAdvanced()">加密云同步（可选）</button>
+    </div>
+    <input id="mdFile" type="file" accept=".md,.markdown,.txt,text/plain" hidden onchange="importText(this)">
+    <input id="backupFile" type="file" accept="application/json,.json" hidden onchange="importNotes(this)">
+    <div id="advanced" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
+      <p class="hint" style="margin-bottom:10px">需先部署自己的 Cloudflare Worker 与 KV。密钥只在本机用于加解密，忘记后云端备份无法恢复。</p>
+      <div class="row">
+        <input id="syncEndpoint" placeholder="Worker 地址，如 https://xxx.workers.dev" style="flex:1 1 260px">
+        <input id="syncSecret" type="password" placeholder="同步密钥（至少 16 位）" style="flex:1 1 200px">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost sm" onclick="syncCloud('push')">加密上传 ↑</button>
+        <button class="btn ghost sm" onclick="syncCloud('pull')">从云端恢复</button>
+        <button class="btn quiet danger" onclick="syncCloud('delete')">删除云端备份</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：编辑笔记 ============ -->
+<section class="view" id="editor">
+  <div class="page-head">
+    <div>
+      <h1 id="editorTitle">添加笔记</h1>
+      <p>写标题、粘贴内容，再点「整理并保存」。不使用 AI 也能生成记忆卡。</p>
+    </div>
+    <button class="btn ghost" onclick="cancelEditor()">返回</button>
+  </div>
+
+  <div class="editor-banner" id="editBanner">
+    <span>正在编辑已有笔记，保存后会替换原内容。</span>
+    <button class="link" onclick="cancelEditor()">取消编辑 ✕</button>
+  </div>
+
+  <div class="panel">
+    <div class="editor-grid">
+      <label class="field"><span>标题</span>
+        <input id="noteTitle" placeholder="例如：化工原理 · 流体输送">
+      </label>
+      <label class="field"><span>课程（可不填）</span>
+        <input id="noteCourse" list="courseChoices" placeholder="例如：化工原理">
+      </label>
+      <datalist id="courseChoices">
+        <option value="有机化学"><option value="无机化学"><option value="分析化学"><option value="物理化学">
+        <option value="高等数学"><option value="线性代数"><option value="概率论与数理统计"><option value="大学物理">
+        <option value="大学英语"><option value="思想政治理论"><option value="计算机基础"><option value="程序设计">
+        <option value="工程制图"><option value="化工原理"><option value="化工热力学"><option value="化学反应工程">
+        <option value="生物化学"><option value="材料科学基础"><option value="实验课程">
+      </datalist>
+    </div>
+
+    <div class="drop">
+      <b id="fileLabel">导入文件（可选）</b>
+      <p>TXT / Markdown 可直接免费读取；PDF、Word、PPT、图片需要连接 AI，可能产生费用，也可以直接复制文字粘贴到下方。</p>
+      <label class="btn ghost sm" for="file">选择文件</label>
+      <input type="file" id="file" accept=".txt,.md,.text,.pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp" onchange="filePicked(this)">
+    </div>
+
+    <label class="field" for="notes"><span>笔记内容</span></label>
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <span class="hint">建议每个知识点单独一段，整理出的卡片会更清楚。</span>
+      <button class="btn quiet" onclick="fillDemoNote()">填入示例</button>
+    </div>
+    <textarea id="notes" rows="9" placeholder="概念：用自己的话写下这个知识点。&#10;&#10;步骤：按顺序写出解题或实验步骤。&#10;&#10;易错点：记录容易混淆的地方。"></textarea>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <span class="counter" id="charCount">0 字</span>
+      <span class="counter">最多生成 30 张卡</span>
+    </div>
+
+    <details class="faq" style="margin-top:16px">
+      <summary>连接 AI 整理（可选，需要自己的 DeepSeek 服务）</summary>
+      <div class="body">
+        <p style="margin-bottom:10px">不配置也能用：本地会按段落和标点自动切片。配置后可提炼考点、生成选择题，并解析 PDF / Word / 图片。</p>
+        <div class="row">
+          <input id="aiEndpoint" placeholder="Worker 服务地址" style="flex:1 1 240px">
+          <input id="aiToken" type="password" placeholder="访问码" style="flex:1 1 140px">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost sm" onclick="testAI()">测试连接</button>
+          <a href="https://github.com/Acheerasa/ssssss/tree/main/keban/worker" target="_blank" rel="noopener">查看部署说明</a>
+        </div>
+      </div>
+    </details>
+
+    <div class="row" style="justify-content:space-between;margin-top:18px">
+      <span class="hint">未连接 AI 时，所有内容都不会离开浏览器。</span>
+      <div class="row">
+        <button class="btn ghost" onclick="processNotes(true)">AI 整理并保存</button>
+        <button class="btn primary" onclick="processNotes(false)">免费整理并保存</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：记忆卡 ============ -->
+<section class="view" id="review">
+  <div class="page-head">
+    <div>
+      <h1>记忆卡</h1>
+      <p>先回忆，再翻答案。按自己的掌握情况决定下次什么时候再见到它。</p>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" onclick="startDueReview()">复习今天到期的</button>
+    </div>
+  </div>
+
+  <div class="review-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="reviewHead">今日复习</h3>
+        <span id="cardCount">0 张到期</span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="reviewProgress" style="width:0%"></i></div>
+      <div class="quiz-card" id="reviewCard" onclick="flipCard()">
+        <div class="empty"><b>还没有记忆卡</b>先添加一份笔记，课伴会按段落帮你拆成卡片。</div>
+      </div>
+      <div class="card-actions" id="cardActions">
+        <button class="btn ghost" onclick="rateCard(false)">还没记牢 · 明天再来</button>
+        <button class="btn primary" onclick="rateCard(true)">记住了 · 过几天</button>
+      </div>
+      <p class="hint" style="margin-top:12px">点击卡片翻面。键盘：<span class="kbd">空格</span> 翻面，<span class="kbd">1</span> 没记牢，<span class="kbd">2</span> 记住。</p>
+    </div>
+
+    <aside style="display:grid;gap:16px">
+      <div class="panel">
+        <div class="panel-head"><h3>掌握情况</h3><span>本机记录</span></div>
+        <div class="ring-wrap">
+          <div class="ring" id="masteryRing" style="--p:0"><b id="masteryText">0%</b></div>
+          <dl>
+            <dt>已掌握</dt><dd id="knownCount">0 张</dd>
+            <dt>卡片总数</dt><dd id="totalCount">0 张</dd>
+            <dt>连续复习</dt><dd id="streakCount">0 天</dd>
+          </dl>
+        </div>
+        <div class="bars" id="weekBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>选择笔记</h3><span>点击开始</span></div>
+        <div class="pick-list" id="pickList"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 视图：笔记详情 ============ -->
+<section class="view" id="detail">
+  <div class="page-head">
+    <div style="min-width:0">
+      <div class="detail-meta" id="dMeta"></div>
+      <h1 id="dTitle">笔记详情</h1>
+      <p id="dSub"></p>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" onclick="go('notes')">← 返回列表</button>
+      <button class="btn ghost sm" onclick="startSession(currentNoteId)">开始复习</button>
+      <button class="btn primary sm" onclick="editNote(currentNoteId)">编辑正文</button>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="panel">
+      <div class="panel-head"><h3>笔记正文</h3><button class="link" onclick="exportNoteMd()">导出 Markdown</button></div>
+      <div class="detail-body" id="dBody"></div>
+      <div id="dKeyWrap" hidden style="margin-top:20px">
+        <h3 style="font-size:14px;margin-bottom:8px">关键考点</h3>
+        <ul class="keypoints" id="dKey"></ul>
+      </div>
+    </div>
+    <aside style="display:grid;gap:16px">
+      <div class="panel">
+        <div class="panel-head"><h3 id="dCardCount">卡片</h3><button class="link" onclick="openCardModal(currentNoteId,null)">＋ 新增卡片</button></div>
+        <div id="dCards"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>这份笔记</h3><span>本机数据</span></div>
+        <dl class="kv" id="dStats"></dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 视图：专注 ============ -->
+<section class="view" id="focus">
+  <div class="page-head">
+    <div>
+      <h1>专注与待办</h1>
+      <p>安排一段专注时间，把今天要做的事写下来。计时器在后台也会准确走完。</p>
+    </div>
+  </div>
+
+  <div class="focus-grid">
+    <div class="panel">
+      <div class="panel-head"><h3>专注计时</h3><span id="focusState">未开始</span></div>
+      <div class="clock" id="timerClock" aria-live="polite">25:00</div>
+      <p class="mode" id="timerMode">专注学习</p>
+      <div class="timer-row">
+        <label class="sr-only" for="focusLength">专注时长</label>
+        <select id="focusLength" onchange="setFocusLength(this.value)">
+          <option value="15">15 分钟</option>
+          <option value="25" selected>25 分钟</option>
+          <option value="45">45 分钟</option>
+          <option value="50">50 分钟</option>
+        </select>
+        <button class="btn primary" id="timerToggle" onclick="toggleTimer()">开始专注</button>
+        <button class="btn quiet" onclick="resetTimer()">重置</button>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:14px" id="focusSummary">今天完成 0 次专注 · 0 分钟</p>
+      <div class="bars" id="focusBars" style="margin-top:18px"></div>
+      <p class="hint" style="text-align:center;margin-top:6px">近 7 天专注分钟</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>课程待办</h3><span>只保存在此浏览器</span></div>
+      <div class="todo-form">
+        <input id="taskText" maxlength="100" placeholder="例如：完成化工原理习题第 5 章" aria-label="待办内容">
+        <input id="taskCourse" maxlength="40" placeholder="课程（可不填）" aria-label="课程名称">
+        <input id="taskDate" type="date" aria-label="截止日期">
+        <button class="btn primary" onclick="addTask()">添加待办</button>
+      </div>
+      <div id="taskList" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><div><h2>成就</h2><p>完成得越多，解锁越多。</p></div></div>
+    <div class="panel"><div class="badge-wrap" id="badges"></div></div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><div><h2>学习间隙的小游戏</h2><p>完全离线，不需要笔记或网络。</p></div><button class="link" onclick="go('games')">全部游戏 →</button></div>
+    <div id="gameBoardHome"></div>
+  </div>
+</section>
+
+<!-- ============ 视图：游戏 ============ -->
+<section class="view" id="games">
+  <div class="page-head">
+    <div><h1>休闲小游戏</h1><p>学习间隙玩一会儿，换换脑子。所有游戏都在本地运行。</p></div>
+    <button class="btn ghost" onclick="go('focus')">← 返回专注</button>
+  </div>
+  <div class="game-grid">
+    <button class="game-card" onclick="startGuess()"><span class="ge">🔢</span><b>猜数字</b><p>1 到 100，看看几次能猜中。</p></button>
+    <button class="game-card" onclick="startRps()"><span class="ge">✊</span><b>石头剪刀布</b><p>和电脑来几局，看看今天手气。</p></button>
+    <button class="game-card" onclick="startReaction()"><span class="ge">⚡</span><b>反应力挑战</b><p>等背景变绿再点，测测反应速度。</p></button>
+    <button class="game-card" onclick="startTic()"><span class="ge">⭕</span><b>井字棋</b><p>和电脑对弈，先连成一条线。</p></button>
+    <button class="game-card" onclick="startMole()"><span class="ge">🐹</span><b>打地鼠</b><p>20 秒内点中更多冒出来的地鼠。</p></button>
+  </div>
+  <div class="panel game-board" id="gameBoard">
+    <div class="empty"><b>选一个小游戏</b><p>点上面的卡片开始，随时可以返回。</p></div>
+  </div>
+</section>
+
+<!-- ============ 视图：关于 ============ -->
+<section class="view" id="about">
+  <div class="about-hero">
+    <h1>课伴 · 一款不收集你笔记的学习工具</h1>
+    <p>大多数笔记软件在解决「存」，课伴想解决「记住」。它把课堂笔记变成一张张能自测的卡片，用间隔复习把短期记忆拖到考试那天，同时尽量少地向你要东西：不要手机号，不要邮箱，不要云端账号。</p>
+    <div class="row">
+      <button class="btn ghost" onclick="go('home')">回到首页</button>
+      <button class="btn ghost" onclick="exportNotes()">导出我的数据</button>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3 style="margin-bottom:12px">设计上的三个选择</h3>
+      <div class="prose">
+        <p><b>1. 不做账号，默认离线。</b>学生最敏感的是「笔记被谁看到」。课伴把数据放在浏览器本地存储里，服务端不存在，也就没有被拖库的风险。代价是换设备要手动导出——我们把它做成一个明确的按钮，而不是藏在设置里。</p>
+        <p><b>2. 卡片而不是摘要。</b>AI 摘要读起来很爽，但读完什么都没留下。课伴只做一件事：把内容切成「问题—答案」，因为只有能自己说出答案，才算真的记住。</p>
+        <p><b>3. 允许不用 AI。</b>不是每台设备都能连外网，也不是每个人都愿意付 API 费用。纯本地的切分规则保证核心功能永远可用，AI 是加速器，不是门槛。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:12px">数据与隐私</h3>
+      <dl class="kv">
+        <dt>存储位置</dt><dd>当前浏览器的 localStorage</dd>
+        <dt>是否上传</dt><dd>默认不上传</dd>
+        <dt>会联网的情况</dt><dd>你主动点击 AI 整理或加密同步</dd>
+        <dt>AI 请求发往</dt><dd>你自己部署的 Worker → DeepSeek</dd>
+        <dt>清除浏览器数据</dt><dd>笔记与记录会被一并删除</dd>
+        <dt>建议</dt><dd>每周导出一次 JSON 备份</dd>
+      </dl>
+      <p class="hint" style="margin-top:12px">本页面不使用任何第三方统计、广告或追踪脚本。</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><div><h2>常见问题</h2></div></div>
+    <details class="faq"><summary>要花钱吗？</summary><div class="body">基础功能完全免费：整理笔记、生成卡片、间隔复习、专注计时、待办、小游戏都不收费。可选的 AI 整理需要你自己的 DeepSeek API Key，费用由 DeepSeek 按量收取，课伴不参与。</div></details>
+    <details class="faq"><summary>笔记到底存在哪里？</summary><div class="body">存在当前浏览器的本地存储里（localStorage），没有账号也没有服务器副本。换浏览器、换设备、使用无痕模式或清理浏览数据后，原数据不会自动跟过去。</div></details>
+    <details class="faq"><summary>换手机或换电脑怎么办？</summary><div class="body">在「我的笔记 → 数据与备份」里导出 JSON，把文件传到新设备后再导入即可。如果你愿意部署一个 Cloudflare Worker，也可以开启端到端加密同步，密钥只在本机使用。</div></details>
+    <details class="faq"><summary>必须连接 AI 吗？</summary><div class="body">不需要。不配置 AI 时，课伴会按段落和句子自动切分卡片，所有处理都在浏览器里完成。配置 AI 后可以额外获得考点提炼、选择题和小测。</div></details>
+    <details class="faq"><summary>支持哪些文件？</summary><div class="body">TXT 和 Markdown 可以直接免费读取。PDF、Word、PPT 和图片需要连接 AI 解析，否则请把文字复制粘贴到输入框里。</div></details>
+    <details class="faq"><summary>会丢数据吗？</summary><div class="body">只要不清除浏览器数据、不卸载浏览器，数据就会保留。浏览器存储空间通常只有几 MB，笔记特别多时会写入失败，遇到提示请先导出备份再清理旧笔记。</div></details>
+  </div>
+
+  <div class="block">
+    <div class="two-col">
+      <div class="panel">
+        <h3 style="margin-bottom:12px">键盘快捷键</h3>
+        <dl class="kv">
+          <dt><span class="kbd">G</span> 然后 <span class="kbd">H</span></dt><dd>回到首页</dd>
+            <dt><span class="kbd">Ctrl</span>+<span class="kbd">K</span></dt><dd>搜索笔记与卡片</dd>
+          <dt><span class="kbd">N</span></dt><dd>新建笔记</dd>
+          <dt><span class="kbd">空格</span></dt><dd>翻面当前卡片</dd>
+          <dt><span class="kbd">1</span> / <span class="kbd">2</span></dt><dd>没记牢 / 记住了</dd>
+          <dt><span class="kbd">Esc</span></dt><dd>关闭提示或返回</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:12px">更新日志</h3>
+        <ul class="timeline">
+          <li><b>v2.1 · 2026-12</b>新增笔记详情页、卡片增删改、全局搜索（Ctrl/⌘ + K）、设置面板与学习报告（28 天热力图、课程分布、复习准确率）。</li>
+            <li><b>v2.0 · 2026-12</b>重写界面与信息结构，新增深色模式、URL 路由、连续复习统计、成就系统与快捷键。</li>
+          <li><b>v1.6 · 2026-11</b>新增纯本地切卡、JSON 备份与 Cloudflare 加密同步。</li>
+          <li><b>v1.0 · 2026-10</b>第一个可用版本：笔记、记忆卡、番茄钟与待办。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="two-col">
+      <div class="panel">
+        <h3 style="margin-bottom:12px">技术实现</h3>
+        <dl class="kv">
+          <dt>形态</dt><dd>单个 HTML 文件，不依赖构建</dd>
+          <dt>技术栈</dt><dd>原生 JavaScript + CSS</dd>
+          <dt>存储</dt><dd>浏览器 localStorage</dd>
+          <dt>加密</dt><dd>Web Crypto · AES-GCM + SHA-256</dd>
+          <dt>离线</dt><dd>Service Worker 缓存，可安装为应用</dd>
+          <dt>第三方请求</dt><dd>0 个（AI 只连你自己部署的 Worker）</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:12px">第一次用，三步就够</h3>
+        <div class="prose" style="font-size:13.5px">
+          <p>1. 点「整理一份笔记」，写标题、粘贴内容，保存后立刻生成卡片。</p>
+          <p>2. 每天打开「记忆卡」，只复习今天到期的那一批，十分钟就够。</p>
+          <p>3. 每周导出一次备份，换设备时导入即可。</p>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn ghost sm" onclick="openEditor()">现在就试一下</button></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>课伴 KEBAN · 用一节课的时间，记住一节课的内容。</span>
+    <span>单文件应用 · 无需联网 · 无追踪</span>
+  </footer>
+</section>
+
+</main>
+
+<!-- ============ 弹层：卡片编辑 ============ -->
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="cmTitle">编辑卡片</h3><button class="mini" onclick="closeModal('#cardModal')">关闭 ✕</button></div>
+    <label class="field"><span>问题</span><textarea id="cmQ" rows="3" placeholder="例如：离心泵为什么启动前要先灌泵？"></textarea></label>
+    <label class="field"><span>答案</span><textarea id="cmA" rows="4" placeholder="用自己的话写，越短越好背。"></textarea></label>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost sm" onclick="closeModal('#cardModal')">取消</button>
+      <button class="btn primary sm" onclick="saveCard()">保存卡片</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹层：设置 ============ -->
+<div class="modal" id="setModal" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="setTitle">设置</h3><button class="mini" onclick="closeModal('#setModal')">关闭 ✕</button></div>
+    <div class="set-row">
+      <div><b>外观</b><span class="desc">跟随系统，或固定浅色 / 深色</span></div>
+      <div class="seg" id="themeSeg">
+        <button data-t="auto" onclick="setTheme('auto')">自动</button>
+        <button data-t="light" onclick="setTheme('light')">浅色</button>
+        <button data-t="dark" onclick="setTheme('dark')">深色</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div><b>减少动效</b><span class="desc">关闭过渡动画，适合专注阅读</span></div>
+      <label class="seg" style="padding:7px 9px"><input type="checkbox" id="motionToggle" onchange="setMotion(this.checked)" style="width:16px;height:16px;min-height:0;margin:0;accent-color:var(--brand);padding:0"></label>
+    </div>
+    <div class="set-row">
+      <div><b>每日复习目标</b><span class="desc">首页显示当天完成进度</span></div>
+      <select id="goalSelect" onchange="setGoal(this.value)" style="width:auto;min-width:96px">
+        <option value="10">10 张</option>
+        <option value="20">20 张</option>
+        <option value="30">30 张</option>
+        <option value="50">50 张</option>
+      </select>
+    </div>
+    <div class="set-row">
+      <div><b>数据</b><span class="desc">导出后可在其他设备导入</span></div>
+      <div class="row"><button class="btn ghost sm" onclick="exportNotes()">导出备份</button><button class="btn quiet danger" onclick="clearAll()">清空数据</button></div>
+    </div>
+    <p class="hint" style="margin-top:14px">课伴 v2.1 · 单文件应用 · 不使用 cookie，也不收集任何使用数据。</p>
+  </div>
+</div>
+
+<!-- ============ 弹层：搜索 ============ -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="searchTitle">搜索</h3><button class="mini" onclick="closeModal('#searchModal')">Esc</button></div>
+    <div class="searchbox"><span aria-hidden="true" style="color:var(--muted)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><input id="searchInput" type="search" placeholder="搜索笔记标题、正文或卡片…" oninput="renderSearch(this.value)" aria-label="搜索关键词"></div>
+    <div id="searchResults"></div>
+    <p class="hint" style="margin-top:12px">回车打开第一条结果，Esc 关闭。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   课伴 · 单文件应用
+   数据层 → 渲染层 → 交互层，全部原生 JS，无依赖
+   ========================================================== */
+
+/* ---------- 基础工具 ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const DAY = 86400000;
+
+const store = {
+  get(k, fb) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('浏览器存储空间不足，请先导出备份再清理旧笔记', '去导出', exportNotes); return false; } }
+};
+
+const K = {
+  notes: 'keban-notes-v1',
+  tasks: 'keban-tasks-v1',
+  focus: 'keban-focus-v1',
+  review: 'keban-review-log-v1',
+  settings: 'keban-settings-v1',
+  ai: 'keban-ai-endpoint',
+  aiToken: 'keban-ai-token'
+};
+
+/* ---------- 状态 ---------- */
+let library = [];
+let tasks = [];
+let focusLog = {};
+let reviewLog = {};
+let settings = { theme: 'auto', lastExport: 0, dailyGoal: 20, motion: true };
+let editingId = null;
+let selectedFile = null;
+let session = { queue: [], index: 0, revealed: false, noteId: null };
+
+/* ---------- 读取本地数据 ---------- */
+(function load() {
+  const raw = store.get(K.notes, []);
+  library = Array.isArray(raw) ? raw.filter(n => n && Array.isArray(n.cards)).map(n => ({
+    ...n,
+    course: n.course || '未分类',
+    keyPoints: Array.isArray(n.keyPoints) ? n.keyPoints : [],
+    quiz: Array.isArray(n.quiz) ? n.quiz : [],
+    cards: n.cards.map(c => ({
+      q: String(c.q || c.question || ''),
+      a: String(c.a || c.answer || ''),
+      known: !!c.known,
+      streak: Number(c.streak) || 0,
+      dueAt: Number(c.dueAt) || Date.now()
+    }))
+  })) : [];
+  tasks = store.get(K.tasks, []);
+  if (!Array.isArray(tasks)) tasks = [];
+  focusLog = store.get(K.focus, {}) || {};
+  reviewLog = store.get(K.review, {}) || {};
+  settings = Object.assign(settings, store.get(K.settings, {}) || {});
+})();
+
+function saveLibrary() {
+  store.set(K.notes, library);
+}
+function saveTasks() { store.set(K.tasks, tasks); }
+function saveSettings() { store.set(K.settings, settings); }
+
+/* ---------- 提示 ---------- */
+let toastTimer = null;
+function toast(msg, actionText, action) {
+  const box = $('#toast');
+  box.innerHTML = '<span></span>' + (actionText ? '<button></button>' : '');
+  box.querySelector('span').textContent = msg;
+  if (actionText) {
+    const b = box.querySelector('button');
+    b.textContent = actionText;
+    b.onclick = () => { box.classList.remove('on'); action && action(); };
+  }
+  box.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove('on'), actionText ? 6000 : 2600);
+}
+
+/* ---------- 路由 ---------- */
+const TITLES = { home: '首页', notes: '我的笔记', detail: '笔记详情', editor: '添加笔记', review: '记忆卡', focus: '专注', games: '小游戏', about: '关于' };
+const NAV_OF = { editor: 'notes', detail: 'notes', games: 'focus' };
+
+function go(view, push = true) {
+  if (!$('#' + view)) view = 'home';
+  $$('.view').forEach(v => v.classList.remove('on'));
+  $('#' + view).classList.add('on');
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.view === (NAV_OF[view] || view)));
+  if (push && location.hash !== '#/' + view) history.pushState({ view }, '', '#/' + view);
+  document.title = (TITLES[view] || '课伴') + ' · 课伴';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (view === 'notes') renderNotes();
+  if (view === 'review') { updateReviewStats(); if (!session.queue.length && allCards().due > 0) buildQueue(null); renderCard(); renderPickList(); }
+  if (view === 'focus') { renderTasks(); renderFocusBars(); renderBadges(); }
+  if (view === 'detail') renderDetail();
+  if (view === 'home') renderHome();
+}
+window.addEventListener('popstate', () => go((location.hash || '#/home').replace('#/', ''), false));
+
+/* ---------- 统计 ---------- */
+function allCards() {
+  let total = 0, known = 0, due = 0;
+  const now = Date.now();
+  library.forEach(n => n.cards.forEach(c => {
+    total++;
+    if (c.known) known++;
+    if ((c.dueAt || 0) <= now) due++;
+  }));
+  return { total, known, due, mastery: total ? Math.round(known / total * 100) : 0 };
+}
+function focusToday() {
+  const row = focusLog[dayKey()] || {};
+  return { sessions: Number(row.sessions) || 0, minutes: Number(row.minutes) || 0 };
+}
+function streakDays() {
+  let n = 0;
+  for (let i = 0; i < 400; i++) {
+    const d = new Date(Date.now() - i * DAY);
+    const rec = reviewLog[dayKey(d)];
+    if (rec && Number(rec.n) > 0) n++;
+    else if (i > 0) break;
+    else if (i === 0) continue;
+  }
+  return n;
+}
+function renderHome() {
+  const s = allCards(), f = focusToday();
+  $('#statNotes').textContent = library.length;
+  $('#statDue').textContent = s.due;
+  $('#statMastery').innerHTML = s.mastery + '<em>%</em>';
+  $('#statFocus').innerHTML = f.minutes + '<em>分钟</em>';
+  renderGoal();
+  renderReport();
+}
+
+/* ---------- 今日目标 ---------- */
+function renderGoal() {
+  const done = (reviewLog[dayKey()] || {}).n || 0;
+  const goal = Number(settings.dailyGoal) || 20;
+  const t = $('#goalText');
+  if (!t) return;
+  t.textContent = done + ' / ' + goal + ' 张';
+  $('#goalFill').style.width = Math.min(100, Math.round(done / goal * 100)) + '%';
+}
+
+/* ---------- 学习报告 ---------- */
+function renderReport() {
+  if (!$('#heat')) return;
+  const days = [];
+  for (let i = 27; i >= 0; i--) {
+    const k = dayKey(new Date(Date.now() - i * DAY));
+    days.push({ k, v: Number((reviewLog[k] || {}).n) || 0 });
+  }
+  const max = Math.max(1, ...days.map(d => d.v));
+  let total = 0;
+  days.forEach(d => total += d.v);
+  $('#heat').innerHTML = days.map(d => {
+    const lv = d.v ? Math.min(4, Math.max(1, Math.ceil(d.v / max * 4))) : 0;
+    return `<i data-l="${lv}" title="${d.k} · ${d.v} 张"></i>`;
+  }).join('');
+  $('#heatTotal').textContent = '共 ' + total + ' 张';
+
+  const map = {};
+  library.forEach(n => { map[n.course] = (map[n.course] || 0) + n.cards.length; });
+  const arr = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const cmax = Math.max(1, ...arr.map(a => a[1]));
+  $('#courseDist').innerHTML = arr.length
+    ? arr.map(([c, v]) => `<div class="dist-row"><b>${esc(c)}</b><span>${v} 张</span><div class="dist-bar"><i style="width:${Math.round(v / cmax * 100)}%"></i></div></div>`).join('')
+    : '<p class="hint">还没有课程数据，先添加一份笔记。</p>';
+
+  let n = 0, right = 0;
+  Object.keys(reviewLog).forEach(k => { n += Number(reviewLog[k].n) || 0; right += Number(reviewLog[k].right) || 0; });
+  const acc = n ? Math.round(right / n * 100) : 0;
+  $('#accuracy').textContent = n ? acc + '%' : '—';
+  $('#accuracyNote').textContent = n ? `共复习 ${n} 次，其中记住 ${right} 次。` : '还没有复习记录。';
+  $('#accuracyFill').style.width = (n ? acc : 0) + '%';
+}
+
+/* ---------- 我的笔记 ---------- */
+function renderNotes() {
+  const q = ($('#noteSearch').value || '').trim().toLowerCase();
+  const course = $('#courseFilter').value;
+  const wrap = $('#noteList');
+  const courses = [...new Set(library.map(n => n.course).filter(Boolean))];
+  const sel = $('#courseFilter');
+  const keep = sel.value;
+  sel.innerHTML = '<option value="">全部课程</option>' + courses.map(c => `<option value="${esc(c)}"${c === keep ? ' selected' : ''}>${esc(c)}</option>`).join('');
+
+  const list = library.filter(n => {
+    if (course && n.course !== course) return false;
+    if (!q) return true;
+    return (n.title + ' ' + n.course + ' ' + (n.text || '')).toLowerCase().includes(q);
+  });
+
+  if (!list.length) {
+    wrap.innerHTML = library.length
+      ? `<div class="empty"><b>没有匹配的笔记</b><p>换个关键词，或清空筛选试试。</p></div>`
+      : `<div class="empty"><b>还没有笔记</b><p>添加第一份笔记，课伴会按段落帮你生成记忆卡。</p><button class="btn primary" onclick="openEditor()">＋ 添加笔记</button></div>`;
+  } else {
+    const now = Date.now();
+    wrap.innerHTML = list.map(n => {
+      const dueN = n.cards.filter(c => (c.dueAt || 0) <= now).length;
+      return `<article class="note-card">
+        <div class="note-main" onclick="openDetail(${n.id})" style="cursor:pointer">
+          <div class="note-top">
+            <span class="tag">${esc(n.course)}</span>
+            ${dueN ? `<span class="tag due">${dueN} 张到期</span>` : ''}
+          </div>
+          <h3 class="note-title">${esc(n.title)}</h3>
+          <p class="note-meta">${n.cards.length} 张卡片 · 创建于 ${esc(n.created || '—')}</p>
+        </div>
+        <div class="note-actions">
+          <button class="btn quiet" onclick="openDetail(${n.id})">详情</button>
+          <button class="btn quiet" onclick="startSession(${n.id})">复习</button>
+          <button class="btn quiet" onclick="editNote(${n.id})">编辑</button>
+          <button class="btn quiet danger" onclick="deleteNote(${n.id})">删除</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  const s = allCards();
+  $('#dataSummary').textContent = `${library.length} 份笔记 · ${s.total} 张卡片`;
+}
+
+/* ---------- 编辑器 ---------- */
+function openEditor() {
+  editingId = null;
+  selectedFile = null;
+  $('#editorTitle').textContent = '添加笔记';
+  $('#editBanner').classList.remove('on');
+  $('#noteTitle').value = '';
+  $('#noteCourse').value = '';
+  $('#notes').value = '';
+  $('#file').value = '';
+  $('#fileLabel').textContent = '导入文件（可选）';
+  updateCount();
+  go('editor');
+  setTimeout(() => $('#noteTitle').focus(), 60);
+}
+function editNote(id) {
+  const n = library.find(x => x.id === id);
+  if (!n) return;
+  editingId = id;
+  selectedFile = null;
+  $('#editorTitle').textContent = '编辑笔记';
+  $('#editBanner').classList.add('on');
+  $('#noteTitle').value = n.title;
+  $('#noteCourse').value = n.course;
+  $('#notes').value = n.text || '';
+  $('#file').value = '';
+  $('#fileLabel').textContent = n.fileName ? `原文件：${n.fileName}，请重新选择` : '导入文件（可选）';
+  updateCount();
+  go('editor');
+  toast('修改后重新整理，会替换这份笔记');
+}
+function cancelEditor() {
+  editingId = null;
+  selectedFile = null;
+  $('#editBanner').classList.remove('on');
+  go('notes');
+}
+function updateCount() {
+  const t = $('#notes').value || '';
+  $('#charCount').textContent = t.length + ' 字';
+}
+function filePicked(input) {
+  if (!input.files || !input.files.length) return;
+  const f = input.files[0];
+  selectedFile = f;
+  $('#fileLabel').textContent = '已选择：' + f.name;
+  if (!$('#noteTitle').value) $('#noteTitle').value = f.name.replace(/\.[^.]+$/, '');
+  if (/\.(txt|md|text)$/i.test(f.name)) {
+    f.text().then(t => { $('#notes').value = t; updateCount(); toast('文本已读入，点「免费整理并保存」即可生成卡片'); })
+      .catch(() => toast('读取失败，请把文字粘贴到下方'));
+    selectedFile = null;
+  } else {
+    toast('这类文件需要连接 AI 解析，也可以复制文字免费整理');
+  }
+}
+function fillDemoNote() {
+  $('#noteTitle').value = '复习方法示例';
+  $('#noteCourse').value = '学习方法';
+  $('#notes').value = '主动回忆：合上资料，试着自己说出刚学过的内容，能帮助发现记忆缺口。\n\n间隔复习：把复习安排在学习后的不同时间点，比一次性重复更有助于长期记住。\n\n错题复盘：记录错误原因和正确思路，下次先回忆思路再重新作答。';
+  updateCount();
+  toast('示例已填入，点「免费整理并保存」看看效果');
+}
+
+/* 本地切卡：优先用「标签：内容」结构生成问题 */
+function splitLocally(text, title) {
+  let parts = text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  if (parts.length < 3) {
+    parts = text.split(/\n|(?<=[。！？；])/u).map(s => s.trim()).filter(Boolean);
+  }
+  parts = parts.filter(s => s.length >= 8).slice(0, 30);
+  return parts.map((p, i) => {
+    const m = p.match(/^([^：:，,。]{2,10})[：:]\s*([\s\S]+)$/);
+    if (m && m[2].length >= 6) {
+      return { q: `关于「${m[1]}」，你能说出哪些要点？`, a: m[2].trim() };
+    }
+    const head = p.length > 34 ? p.slice(0, 34).replace(/[，,、]$/, '') + '…' : p;
+    return { q: `回忆：${head}`, a: p };
+  });
+}
+
+async function processNotes(useAI) {
+  const txt = $('#notes').value.trim();
+  const file = selectedFile;
+  if (!txt && !file) { toast('先粘贴笔记内容，或选择一个文件'); $('#notes').focus(); return; }
+
+  if (file && !useAI) { toast('文件需要连接 AI 解析；也可以把文字复制到输入框免费整理'); return; }
+
+  let endpoint = '', token = '';
+  if (useAI) {
+    endpoint = ($('#aiEndpoint').value || localStorage.getItem(K.ai) || '').trim().replace(/\/$/, '');
+    token = ($('#aiToken').value || localStorage.getItem(K.aiToken) || '').trim();
+    if (!endpoint || !token) {
+      $('#editor .faq').open = true;
+      toast('展开「连接 AI 整理」填写 Worker 地址和访问码');
+      return;
+    }
+    localStorage.setItem(K.ai, endpoint);
+    localStorage.setItem(K.aiToken, token);
+  }
+
+  const title = ($('#noteTitle').value || '').trim() || (file ? file.name.replace(/\.[^.]+$/, '') : (txt.split('\n')[0] || '').slice(0, 20)) || '未命名笔记';
+  const course = ($('#noteCourse').value || '').trim() || '未分类';
+
+  let ai = null;
+  if (useAI) {
+    toast(file ? '正在上传并解析文件…' : '正在请求 AI 整理…');
+    try {
+      let opts;
+      if (file) {
+        const form = new FormData();
+        form.append('file', file, file.name);
+        form.append('title', title);
+        form.append('course', course);
+        opts = { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: form };
+      } else {
+        opts = { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ text: txt, title, course }) };
+      }
+      const res = await fetch(endpoint + (file ? '/summarize-file' : '/summarize'), opts);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'AI 服务暂时不可用');
+      ai = data;
+    } catch (e) {
+      toast('整理失败：' + (e.message || '请检查网络和配置'));
+      return;
+    }
+  }
+
+  const chunks = splitLocally(txt, title);
+  const fromAI = Array.isArray(ai && ai.flashcards) && ai.flashcards.length;
+  const cards = (fromAI ? ai.flashcards : chunks).slice(0, 30).map(c => ({
+    q: String(c.question || c.q || ('回忆：' + title)),
+    a: String(c.answer || c.a || ''),
+    known: false,
+    streak: 0,
+    dueAt: Date.now()
+  }));
+
+  if (!cards.length) { toast('内容太短，建议每个知识点至少写一句话'); return; }
+
+  const note = {
+    id: editingId || Date.now(),
+    title, course,
+    text: txt || (file ? '文件：' + file.name : ''),
+    fileName: file ? file.name : '',
+    created: new Date().toLocaleDateString('zh-CN'),
+    summary: (ai && ai.summary) || '',
+    keyPoints: (ai && Array.isArray(ai.key_points)) ? ai.key_points : [],
+    quiz: (ai && Array.isArray(ai.quiz)) ? ai.quiz : [],
+    cards
+  };
+
+  if (editingId) {
+    const ix = library.findIndex(n => n.id === editingId);
+    if (ix >= 0) library[ix] = note; else library.unshift(note);
+    editingId = null;
+  } else {
+    library.unshift(note);
+  }
+  saveLibrary();
+  $('#editBanner').classList.remove('on');
+  resetEditorFields();
+  renderHome();
+  toast(`已保存《${title}》，生成 ${cards.length} 张卡片`);
+  startSession(note.id);
+}
+function resetEditorFields() {
+  selectedFile = null;
+  $('#noteTitle').value = '';
+  $('#noteCourse').value = '';
+  $('#notes').value = '';
+  $('#file').value = '';
+  $('#fileLabel').textContent = '导入文件（可选）';
+  updateCount();
+}
+
+/* ---------- 复习 ---------- */
+function buildQueue(noteId) {
+  session.noteId = noteId || null;
+  session.queue = [];
+  session.index = 0;
+  session.revealed = false;
+  session.right = 0;
+  const now = Date.now();
+  library.forEach(n => {
+    if (noteId && n.id !== noteId) return;
+    n.cards.forEach((c, i) => {
+      if (!noteId && (c.dueAt || 0) > now) return;
+      session.queue.push({ nid: n.id, idx: i });
+    });
+  });
+}
+function startSession(noteId) {
+  buildQueue(noteId);
+  if (!session.queue.length) {
+    toast(noteId ? '这份笔记暂时没有到期的卡片' : '今天没有到期的卡片，休息一下吧');
+  }
+  go('review');
+  renderCard();
+}
+function startDueReview() { startSession(null); }
+function replaySession() {
+  const nids = Array.from(new Set(session.queue.map(q => q.nid)));
+  session.noteId = null;
+  session.queue = [];
+  session.index = 0;
+  session.revealed = false;
+  session.right = 0;
+  library.forEach(n => {
+    if (nids.indexOf(n.id) < 0) return;
+    n.cards.forEach((c, i) => session.queue.push({ nid: n.id, idx: i }));
+  });
+  go('review');
+  renderCard();
+}
+
+function cardOf(item) {
+  const n = library.find(x => x.id === item.nid);
+  if (!n) return null;
+  const c = n.cards[item.idx];
+  if (!c) return null;
+  return { n, c };
+}
+
+function renderCard() {
+  const box = $('#reviewCard');
+  const acts = $('#cardActions');
+  const prog = $('#reviewProgress');
+  const head = $('#reviewHead');
+  acts.classList.remove('on');
+
+  const total = session.queue.length;
+  if (!total) {
+    head.textContent = session.noteId ? '这份笔记' : '今日复习';
+    $('#cardCount').textContent = '0 张到期';
+    prog.style.width = '0%';
+    box.innerHTML = `<div class="empty"><b>今天没有到期的卡片</b><p>卡片会按 1、2、4、7、15、30 天的节奏回来找你。</p><button class="btn ghost" onclick="go('notes')">去看看笔记</button></div>`;
+    return;
+  }
+  if (session.index >= total) {
+    const right = session.right || 0;
+    prog.style.width = '100%';
+    $('#cardCount').textContent = '本轮完成';
+    box.innerHTML = `<div class="empty"><b>这一轮复习完成 🎉</b><p>共 ${total} 张，记住 ${right} 张，其余明天会再来一次。</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" onclick="replaySession()">再复习一遍</button><button class="btn primary" onclick="go('notes')">回到笔记</button></div></div>`;
+    return;
+  }
+
+  const item = session.queue[session.index];
+  const got = cardOf(item);
+  if (!got) { session.index++; return renderCard(); }
+  const { n, c } = got;
+  head.textContent = n.title;
+  $('#cardCount').textContent = `${session.index + 1} / ${total} · ${esc(n.course)}`;
+  prog.style.width = (session.index / total * 100) + '%';
+
+  box.innerHTML = session.revealed
+    ? `<p class="meta">${esc(n.course)} · 第 ${session.index + 1} 张</p><p class="state">参考答案</p><p class="a">${esc(c.a || '（这张卡暂时没有答案）')}</p>`
+    : `<p class="meta">${esc(n.course)} · 第 ${session.index + 1} 张</p><p class="state">先别急着看答案</p><p class="q">${esc(c.q)}</p><p class="hint" style="margin-top:14px">在脑子里过一遍，然后点这张卡片翻面。</p>`;
+
+  if (session.revealed) acts.classList.add('on');
+}
+
+function flipCard() {
+  if (!session.queue.length || session.index >= session.queue.length) return;
+  session.revealed = !session.revealed;
+  renderCard();
+}
+function rateCard(known) {
+  if (!session.queue.length || session.index >= session.queue.length) return;
+  const got = cardOf(session.queue[session.index]);
+  if (!got) { session.index++; return renderCard(); }
+  const { c } = got;
+  const gaps = [1, 2, 4, 7, 15, 30];
+  c.known = !!known;
+  c.streak = known ? Math.min((c.streak || 0) + 1, gaps.length) : 0;
+  c.dueAt = Date.now() + gaps[Math.max(0, Math.min(gaps.length - 1, c.streak - 1))] * DAY;
+
+  if (known) session.right = (session.right || 0) + 1;
+  const k = dayKey();
+  reviewLog[k] = reviewLog[k] || { n: 0, right: 0 };
+  reviewLog[k].n++;
+  if (known) reviewLog[k].right++;
+  store.set(K.review, reviewLog);
+
+  saveLibrary();
+  session.index++;
+  session.revealed = false;
+  renderCard();
+  updateReviewStats();
+  renderHome();
+}
+
+function updateReviewStats() {
+  const s = allCards();
+  $('#masteryRing').style.setProperty('--p', s.mastery);
+  $('#masteryText').textContent = s.mastery + '%';
+  $('#knownCount').textContent = s.known + ' 张';
+  $('#totalCount').textContent = s.total + ' 张';
+  $('#streakCount').textContent = streakDays() + ' 天';
+  renderWeekBars();
+}
+function last7() {
+  const out = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * DAY);
+    out.push({ key: dayKey(d), label: '日一二三四五六'[d.getDay()], v: 0, today: i === 0 });
+  }
+  return out;
+}
+function renderWeekBars() {
+  const days = last7().map(d => ({ ...d, v: (reviewLog[d.key] || {}).n || 0 }));
+  const max = Math.max(1, ...days.map(d => d.v));
+  $('#weekBars').innerHTML = days.map(d =>
+    `<span class="bar${d.today ? ' today' : ''}" title="${d.key}：${d.v} 张"><i style="height:${Math.max(4, d.v / max * 100)}%"></i><em>${d.label}</em></span>`
+  ).join('');
+}
+function renderPickList() {
+  const now = Date.now();
+  const box = $('#pickList');
+  if (!library.length) { box.innerHTML = '<p class="hint">还没有笔记。</p>'; return; }
+  box.innerHTML = library.map(n => {
+    const due = n.cards.filter(c => (c.dueAt || 0) <= now).length;
+    return `<button class="pick${session.noteId === n.id ? ' on' : ''}" onclick="startSession(${n.id})"><span>${esc(n.title)}</span><span class="cnt">${due ? due + ' 张到期' : n.cards.length + ' 张'}</span></button>`;
+  }).join('');
+}
+
+/* ---------- 删除与撤销 ---------- */
+function deleteNote(id) {
+  const ix = library.findIndex(n => n.id === id);
+  if (ix < 0) return;
+  const backup = library[ix];
+  library.splice(ix, 1);
+  saveLibrary();
+  renderNotes(); renderHome(); updateReviewStats();
+  toast(`已删除《${backup.title}》`, '撤销', () => {
+    library.splice(ix, 0, backup);
+    saveLibrary(); renderNotes(); renderHome(); updateReviewStats();
+  });
+}
+
+/* ---------- 备份 ---------- */
+function exportNotes() {
+  if (!library.length) { toast('还没有可导出的笔记'); return; }
+  const blob = new Blob([JSON.stringify({ app: 'keban', version: 2, exportedAt: new Date().toISOString(), notes: library }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  a.download = '课伴备份-' + dayKey() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  settings.lastExport = Date.now(); saveSettings();
+  toast('备份已下载，建议存到网盘或 U 盘');
+}
+function importNotes(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const list = Array.isArray(parsed) ? parsed : parsed.notes;
+      if (!Array.isArray(list)) throw new Error('格式不对');
+      const clean = list.filter(n => n && typeof n.title === 'string' && Array.isArray(n.cards)).map((n, i) => ({
+        ...n,
+        id: Date.now() + i,
+        course: n.course || '未分类',
+        keyPoints: Array.isArray(n.keyPoints) ? n.keyPoints : [],
+        quiz: Array.isArray(n.quiz) ? n.quiz : [],
+        cards: n.cards.map(c => ({
+          q: String(c.q || c.question || ''),
+          a: String(c.a || c.answer || ''),
+          known: !!c.known,
+          streak: Number(c.streak) || 0,
+          dueAt: Number(c.dueAt) || Date.now()
+        }))
+      }));
+      if (!clean.length) throw new Error('没有可用的笔记');
+      library = clean.concat(library);
+      saveLibrary();
+      renderNotes(); renderHome(); updateReviewStats();
+      toast(`已导入 ${clean.length} 份笔记`);
+    } catch (e) {
+      toast('备份文件无法识别，请选择课伴导出的 JSON');
+    }
+    input.value = '';
+  };
+  reader.readAsText(f);
+}
+function toggleAdvanced() {
+  const box = $('#advanced');
+  box.hidden = !box.hidden;
+  if (!box.hidden) {
+    $('#syncEndpoint').value = localStorage.getItem(K.ai) || '';
+  }
+}
+
+/* ---------- 加密同步（需自建 Worker） ---------- */
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function toB64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+  return btoa(s);
+}
+function fromB64(str) {
+  const raw = atob(str);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+async function syncCloud(mode) {
+  const endpoint = ($('#syncEndpoint').value || '').trim().replace(/\/$/, '');
+  const secret = $('#syncSecret').value || '';
+  if (!endpoint) { toast('请先填写 Worker 地址'); return; }
+  if (secret.length < 16) { toast('同步密钥至少 16 个字符'); return; }
+  const ask = {
+    push: '将把本机全部笔记加密后上传，覆盖云端备份。继续？',
+    pull: '将用云端备份覆盖本机笔记。建议先导出本地备份。继续？',
+    delete: '确定删除云端备份吗？本机笔记不受影响。'
+  }[mode];
+  if (!confirm(ask)) return;
+
+  try {
+    const auth = await sha256('keban-auth:' + secret);
+    if (mode === 'delete') {
+      const res = await fetch(endpoint + '/sync', { method: 'DELETE', headers: { Authorization: 'Bearer ' + auth } });
+      if (!res.ok) throw new Error('删除失败');
+      toast('云端备份已删除');
+      return;
+    }
+    if (mode === 'push') {
+      const rawKey = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('keban-encryption:' + secret));
+      const key = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['encrypt']);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(library))));
+      const res = await fetch(endpoint + '/sync', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth },
+        body: JSON.stringify({ iv: toB64(iv), ciphertext: toB64(cipher) })
+      });
+      if (!res.ok) throw new Error('上传失败');
+      toast('已加密上传');
+      return;
+    }
+    const res = await fetch(endpoint + '/sync', { headers: { Authorization: 'Bearer ' + auth } });
+    if (res.status === 404) throw new Error('云端还没有备份');
+    if (!res.ok) throw new Error('下载失败');
+    const data = await res.json();
+    const rawKey = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('keban-encryption:' + secret));
+    const key = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(data.iv) }, key, fromB64(data.ciphertext));
+    const parsed = JSON.parse(new TextDecoder().decode(plain));
+    if (!Array.isArray(parsed)) throw new Error('数据格式不正确');
+    library = parsed;
+    saveLibrary();
+    renderNotes(); renderHome(); updateReviewStats();
+    toast(`已从云端恢复 ${library.length} 份笔记`);
+  } catch (e) {
+    toast('同步失败：' + (e.message || '请检查网络'));
+  }
+}
+
+/* ---------- AI 连接测试 ---------- */
+async function testAI() {
+  const endpoint = ($('#aiEndpoint').value || '').trim().replace(/\/$/, '');
+  const token = ($('#aiToken').value || '').trim();
+  if (!endpoint || !token) { toast('先填写 Worker 地址和访问码'); return; }
+  try {
+    const res = await fetch(endpoint + '/health', { headers: { Authorization: 'Bearer ' + token } });
+    const data = await res.json();
+    if (!res.ok || !data.configured) throw new Error(data.error || '服务尚未完成配置');
+    localStorage.setItem(K.ai, endpoint);
+    localStorage.setItem(K.aiToken, token);
+    toast('连接成功，可以使用 AI 整理了');
+  } catch (e) {
+    toast('连接失败：' + (e.message || '请检查地址和访问码'));
+  }
+}
+
+/* ---------- 专注计时 ---------- */
+let timer = { mode: 'focus', remain: 25 * 60, endAt: 0, running: false, planned: 25, tick: null };
+
+function paintTimer() {
+  const m = Math.floor(timer.remain / 60), s = timer.remain % 60;
+  $('#timerClock').textContent = pad(m) + ':' + pad(s);
+  $('#timerMode').textContent = timer.mode === 'focus' ? '专注学习' : '休息一下';
+  $('#focusState').textContent = timer.running ? '计时中' : (timer.remain === timer.planned * 60 ? '未开始' : '已暂停');
+  $('#timerToggle').textContent = timer.running ? '暂停' : '开始' + (timer.mode === 'focus' ? '专注' : '休息');
+}
+function tickTimer() {
+  timer.remain = Math.max(0, Math.round((timer.endAt - Date.now()) / 1000));
+  if (timer.remain <= 0) {
+    clearInterval(timer.tick);
+    timer.tick = null;
+    timer.running = false;
+    if (timer.mode === 'focus') {
+      const k = dayKey();
+      focusLog[k] = focusLog[k] || { sessions: 0, minutes: 0 };
+      focusLog[k].sessions++;
+      focusLog[k].minutes += timer.planned;
+      store.set(K.focus, focusLog);
+      timer.mode = 'break';
+      timer.planned = 5;
+      timer.remain = 5 * 60;
+      toast('这一轮专注完成，休息 5 分钟');
+      renderFocusSummary(); renderFocusBars(); renderHome();
+    } else {
+      timer.mode = 'focus';
+      timer.planned = Number($('#focusLength').value) || 25;
+      timer.remain = timer.planned * 60;
+      toast('休息结束，开始下一轮吧');
+    }
+  }
+  paintTimer();
+}
+function toggleTimer() {
+  if (timer.running) {
+    timer.remain = Math.max(0, Math.round((timer.endAt - Date.now()) / 1000));
+    clearInterval(timer.tick);
+    timer.tick = null;
+    timer.running = false;
+    paintTimer();
+    return;
+  }
+  timer.endAt = Date.now() + timer.remain * 1000;
+  timer.running = true;
+  timer.tick = setInterval(tickTimer, 250);
+  paintTimer();
+}
+function resetTimer() {
+  clearInterval(timer.tick);
+  timer.tick = null;
+  timer.running = false;
+  timer.mode = 'focus';
+  timer.planned = Number($('#focusLength').value) || 25;
+  timer.remain = timer.planned * 60;
+  paintTimer();
+}
+function setFocusLength(v) {
+  if (timer.running) {
+    $('#focusLength').value = timer.planned;
+    toast('计时中不能改时长，先暂停');
+    return;
+  }
+  timer.planned = Number(v) || 25;
+  timer.remain = timer.planned * 60;
+  paintTimer();
+}
+function renderFocusSummary() {
+  const f = focusToday();
+  $('#focusSummary').textContent = `今天完成 ${f.sessions} 次专注 · ${f.minutes} 分钟`;
+}
+function renderFocusBars() {
+  const days = last7().map(d => ({ ...d, v: (focusLog[d.key] || {}).minutes || 0 }));
+  const max = Math.max(1, ...days.map(d => d.v));
+  $('#focusBars').innerHTML = days.map(d =>
+    `<span class="bar${d.today ? ' today' : ''}" title="${d.key}：${d.v} 分钟"><i style="height:${Math.max(4, d.v / max * 100)}%"></i><em>${d.label}</em></span>`
+  ).join('');
+}
+
+/* ---------- 待办 ---------- */
+function addTask() {
+  const text = $('#taskText').value.trim();
+  if (!text) { toast('先写下要做的事'); $('#taskText').focus(); return; }
+  tasks.unshift({
+    id: Date.now(),
+    text,
+    course: $('#taskCourse').value.trim(),
+    date: $('#taskDate').value,
+    done: false
+  });
+  saveTasks();
+  $('#taskText').value = '';
+  $('#taskCourse').value = '';
+  $('#taskDate').value = '';
+  renderTasks();
+  toast('待办已添加');
+}
+function toggleTask(id) {
+  const t = tasks.find(x => x.id === id);
+  if (t) t.done = !t.done;
+  saveTasks(); renderTasks();
+}
+function deleteTask(id) {
+  tasks = tasks.filter(x => x.id !== id);
+  saveTasks(); renderTasks();
+}
+function renderTasks() {
+  const box = $('#taskList');
+  if (!tasks.length) {
+    box.innerHTML = '<p class="hint" style="padding:16px 0">还没有待办。加一项作业、复习或考试准备吧。</p>';
+    return;
+  }
+  const list = tasks.slice().sort((a, b) => Number(a.done) - Number(b.done) || String(a.date || '9999').localeCompare(String(b.date || '9999')));
+  box.innerHTML = list.map(t => `<div class="task-item${t.done ? ' done' : ''}">
+    <input type="checkbox" ${t.done ? 'checked' : ''} aria-label="标记完成" onchange="toggleTask(${Number(t.id)})">
+    <div><div class="task-name">${esc(t.text)}</div><div class="task-meta">${[t.course, t.date ? '截止 ' + t.date : ''].filter(Boolean).map(esc).join(' · ')}</div></div>
+    <button class="btn quiet danger" aria-label="删除待办" onclick="deleteTask(${Number(t.id)})">删除</button>
+  </div>`).join('');
+}
+
+/* ---------- 成就 ---------- */
+function renderBadges() {
+  const s = allCards(), f = focusToday();
+  const totalMinutes = Object.values(focusLog).reduce((n, r) => n + (Number(r.minutes) || 0), 0);
+  const list = [
+    { on: library.length >= 1, t: '第一份笔记' },
+    { on: s.total >= 50, t: '攒满 50 张卡' },
+    { on: s.mastery >= 60 && s.total >= 10, t: '掌握率 60%' },
+    { on: streakDays() >= 3, t: '连续复习 3 天' },
+    { on: f.sessions >= 1, t: '完成一次专注' },
+    { on: totalMinutes >= 120, t: '累计专注 2 小时' }
+  ];
+  $('#badges').innerHTML = list.map(b => `<span class="badge${b.on ? '' : ' locked'}">${b.on ? '★' : '☆'} ${b.t}</span>`).join('');
+}
+
+/* ---------- 小游戏 ---------- */
+function gameShell(title, desc, inner) {
+  $('#gameBoard').innerHTML = `<div class="panel-head"><h3>${title}</h3><button class="btn quiet" onclick="go('games')">换一个</button></div><p class="hint">${desc}</p>${inner}`;
+}
+let guessTarget = 0, guessCount = 0;
+function startGuess() {
+  guessTarget = 1 + Math.floor(Math.random() * 100);
+  guessCount = 0;
+  gameShell('猜数字', '我想好了一个 1 到 100 的整数，你猜猜看。', `
+    <div class="guess"><input id="guessInput" type="number" min="1" max="100" placeholder="输入 1–100" aria-label="猜一个数字" onkeydown="if(event.key==='Enter')submitGuess()"><button class="btn primary" onclick="submitGuess()">猜！</button></div>
+    <div class="result-box" id="guessOut">准备好就开始。</div>
+    <p class="hint" id="guessCount">已猜 0 次</p>`);
+  setTimeout(() => { const el = $('#guessInput'); if (el) el.focus(); }, 50);
+}
+function submitGuess() {
+  const input = $('#guessInput'), out = $('#guessOut');
+  const n = Number(input.value);
+  if (!Number.isInteger(n) || n < 1 || n > 100) { out.textContent = '请输入 1 到 100 之间的整数'; return; }
+  guessCount++;
+  $('#guessCount').textContent = '已猜 ' + guessCount + ' 次';
+  if (n === guessTarget) {
+    out.innerHTML = `🎉 猜中了！你用了 <b>${guessCount}</b> 次。`;
+    input.disabled = true;
+    input.nextElementSibling.disabled = true;
+  } else {
+    out.textContent = n < guessTarget ? '再大一点 ↑' : '再小一点 ↓';
+    input.value = '';
+    input.focus();
+  }
+}
+function startRps() {
+  const st = store.get('keban-rps-v1', { played: 0, wins: 0 });
+  gameShell('石头剪刀布', '选一个出拳，和电脑来一局。', `
+    <div class="game-choices">
+      <button class="game-card" onclick="playRps(0)"><span class="ge">✊</span><b>石头</b></button>
+      <button class="game-card" onclick="playRps(1)"><span class="ge">✌️</span><b>剪刀</b></button>
+      <button class="game-card" onclick="playRps(2)"><span class="ge">🖐️</span><b>布</b></button>
+    </div>
+    <div class="result-box" id="rpsOut">准备好了吗？</div>
+    <p class="hint" id="rpsStats">累计 ${st.played} 局 · 赢 ${st.wins} 局</p>`);
+}
+function playRps(user) {
+  const names = ['石头', '剪刀', '布'], emojis = ['✊', '✌️', '🖐️'];
+  const pc = Math.floor(Math.random() * 3);
+  const st = store.get('keban-rps-v1', { played: 0, wins: 0 });
+  st.played++;
+  let msg = '平局，再来一局？';
+  if (user !== pc && (user - pc + 3) % 3 === 2) { st.wins++; msg = '你赢啦！'; }
+  else if (user !== pc) msg = '电脑赢了，再来一局？';
+  store.set('keban-rps-v1', st);
+  $('#rpsOut').innerHTML = `${emojis[user]} 你出 ${names[user]}　VS　${emojis[pc]} 电脑出 ${names[pc]}<br><b>${msg}</b>`;
+  $('#rpsStats').textContent = `累计 ${st.played} 局 · 赢 ${st.wins} 局`;
+}
+let reactionState = 'idle', reactionTimer = null, reactionAt = 0;
+function startReaction() {
+  const best = Number(localStorage.getItem('keban-reaction-best-v1')) || 0;
+  gameShell('反应力挑战', '点一下开始，等背景变绿后马上再点。提前点算失败。', `
+    <button class="zone idle" id="zone" onclick="tapZone()">点这里开始</button>
+    <div class="result-box" id="reactionOut">准备好测测反应速度？</div>
+    <p class="hint">个人最佳：${best ? best + ' 毫秒' : '暂无'}</p>`);
+  reactionState = 'idle';
+  if (reactionTimer) { clearTimeout(reactionTimer); reactionTimer = null; }
+}
+function tapZone() {
+  const zone = $('#zone'), out = $('#reactionOut');
+  if (!zone) return;
+  if (reactionState === 'idle') {
+    reactionState = 'wait';
+    zone.className = 'zone wait';
+    zone.textContent = '等绿色出现…';
+    out.textContent = '稳住，别抢跑';
+    reactionTimer = setTimeout(() => {
+      reactionState = 'go';
+      reactionAt = performance.now();
+      zone.className = 'zone go';
+      zone.textContent = '现在点！';
+    }, 1200 + Math.random() * 2500);
+    return;
+  }
+  if (reactionState === 'wait') {
+    clearTimeout(reactionTimer);
+    reactionTimer = null;
+    reactionState = 'idle';
+    zone.className = 'zone idle';
+    zone.textContent = '再试一次';
+    out.textContent = '抢跑了，等变绿再点哦';
+    return;
+  }
+  if (reactionState === 'go') {
+    const ms = Math.round(performance.now() - reactionAt);
+    reactionState = 'idle';
+    zone.className = 'zone idle';
+    zone.textContent = '再测一次';
+    let best = Number(localStorage.getItem('keban-reaction-best-v1')) || 0;
+    let extra = '';
+    if (!best || ms < best) { best = ms; localStorage.setItem('keban-reaction-best-v1', String(ms)); extra = ' 🏆 新纪录！'; }
+    out.innerHTML = `你的反应时间：<b>${ms} 毫秒</b>${ms < 250 ? '，反应很快！' : '，再试试能不能更快。'}${extra}<br><span class="hint">个人最佳：${best} 毫秒</span>`;
+  }
+}
+let ticBoard = Array(9).fill(''), ticDone = false;
+function startTic() {
+  ticBoard = Array(9).fill('');
+  ticDone = false;
+  drawTic('你先下，使用 X');
+}
+function drawTic(msg) {
+  $('#gameBoard').innerHTML = `<div class="panel-head"><h3>井字棋</h3><button class="btn quiet" onclick="go('games')">换一个</button></div><p class="hint">${msg}</p>
+    <div class="ttt">${ticBoard.map((v, i) => `<button onclick="moveTic(${i})" aria-label="第 ${i + 1} 格">${v || '·'}</button>`).join('')}</div>
+    <button class="btn ghost sm" onclick="startTic()">重新开始</button>`;
+}
+function ticWinner(b) {
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for (const [a, c, d] of lines) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+  return b.every(Boolean) ? 'tie' : '';
+}
+function moveTic(i) {
+  if (ticDone || ticBoard[i]) return;
+  ticBoard[i] = 'X';
+  let r = ticWinner(ticBoard);
+  if (r) return finishTic(r);
+  let mv = bestMove('O');
+  if (mv < 0) mv = bestMove('X');
+  if (mv < 0 && !ticBoard[4]) mv = 4;
+  if (mv < 0) {
+    const corners = [0, 2, 6, 8].filter(x => !ticBoard[x]);
+    if (corners.length) mv = corners[Math.floor(Math.random() * corners.length)];
+  }
+  if (mv < 0) {
+    const free = ticBoard.map((v, n) => v ? -1 : n).filter(n => n >= 0);
+    mv = free[Math.floor(Math.random() * free.length)];
+  }
+  ticBoard[mv] = 'O';
+  r = ticWinner(ticBoard);
+  if (r) return finishTic(r);
+  drawTic('轮到你下，使用 X');
+}
+function bestMove(mark) {
+  for (let i = 0; i < 9; i++) {
+    if (ticBoard[i]) continue;
+    ticBoard[i] = mark;
+    const win = ticWinner(ticBoard) === mark;
+    ticBoard[i] = '';
+    if (win) return i;
+  }
+  return -1;
+}
+function finishTic(r) {
+  ticDone = true;
+  drawTic(r === 'X' ? '你赢啦！🎉' : r === 'O' ? '电脑赢了，再来一局？' : '平局，再试一次吧。');
+}
+let moleLeft = 20, moleScore = 0, moleIdx = -1, moleT1 = null, moleT2 = null;
+function startMole() {
+  clearInterval(moleT1); clearInterval(moleT2);
+  moleLeft = 20; moleScore = 0; moleIdx = -1;
+  $('#gameBoard').innerHTML = `<div class="panel-head"><h3>打地鼠</h3><button class="btn quiet" onclick="go('games')">换一个</button></div>
+    <p class="hint">20 秒内点中出现的地鼠，点空洞不扣分。</p>
+    <p class="hint" style="margin-top:8px">剩余 <b id="moleTime" class="mono">20</b> 秒 · 得分 <b id="moleScore" class="mono">0</b></p>
+    <div class="mole-grid">${Array.from({ length: 9 }, (_, i) => `<button class="hole" data-h="${i}" aria-label="洞 ${i + 1}" onclick="whack(${i})">·</button>`).join('')}</div>
+    <div class="result-box" id="moleOut">开始！</div>`;
+  moveMole();
+  moleT2 = setInterval(moveMole, 680);
+  moleT1 = setInterval(() => {
+    moleLeft--;
+    const t = $('#moleTime'); if (t) t.textContent = moleLeft;
+    if (moleLeft <= 0) endMole();
+  }, 1000);
+}
+function moveMole() {
+  if (moleLeft <= 0) return;
+  const holes = $$('.hole');
+  if (!holes.length) return;
+  holes.forEach(h => { h.classList.remove('live'); h.textContent = '·'; });
+  moleIdx = Math.floor(Math.random() * holes.length);
+  holes[moleIdx].classList.add('live');
+  holes[moleIdx].textContent = '🐹';
+}
+function whack(i) {
+  if (i !== moleIdx || moleLeft <= 0) return;
+  moleScore++;
+  const s = $('#moleScore'); if (s) s.textContent = moleScore;
+  const h = $(`.hole[data-h="${i}"]`);
+  if (h) { h.classList.remove('live'); h.textContent = '✨'; }
+  moleIdx = -1;
+}
+function endMole() {
+  clearInterval(moleT1); clearInterval(moleT2);
+  moleLeft = 0;
+  const t = $('#moleTime'); if (t) t.textContent = '0';
+  const out = $('#moleOut');
+  if (out) out.textContent = `时间到！你打中了 ${moleScore} 只地鼠。`;
+}
+
+/* ---------- 笔记详情 ---------- */
+let currentNoteId = null;
+
+function openDetail(id) {
+  currentNoteId = id;
+  go('detail');
+}
+
+function renderDetail() {
+  const n = library.find(x => x.id === currentNoteId);
+  if (!n) { go('notes', false); return; }
+  n.cards = n.cards || [];
+  n.quiz = n.quiz || [];
+  n.keyPoints = n.keyPoints || [];
+  $('#dTitle').textContent = n.title;
+  $('#dMeta').innerHTML = `<span class="tag">${esc(n.course)}</span><span class="hint">创建于 ${esc(n.created || '—')}</span>`;
+
+  const now = Date.now();
+  const due = n.cards.filter(c => (c.dueAt || 0) <= now).length;
+  const known = n.cards.filter(c => c.known).length;
+  $('#dSub').textContent = `${n.cards.length} 张卡片 · 今天到期 ${due} 张 · 已掌握 ${known} 张`;
+
+  const paras = String(n.text || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  $('#dBody').innerHTML = paras.length
+    ? paras.map(p => `<p>${esc(p)}</p>`).join('')
+    : '<p class="hint">这份笔记没有正文，可能是文件导入的。点右上「编辑正文」补充内容。</p>';
+
+  const kp = n.keyPoints || [];
+  $('#dKeyWrap').hidden = !kp.length;
+  $('#dKey').innerHTML = kp.map(p => `<li>${esc(p)}</li>`).join('');
+
+  $('#dCardCount').textContent = `卡片 ${n.cards.length} 张`;
+  $('#dCards').innerHTML = n.cards.length
+    ? n.cards.map((c, i) => `<div class="card-row">
+        <div><p class="cr-q">${esc(c.q)}</p><p class="cr-a">${esc(c.a)}</p></div>
+        <div class="cr-actions">
+          <button class="mini" onclick="openCardModal(${n.id},${i})">改</button>
+          <button class="mini danger" onclick="removeCard(${n.id},${i})">删</button>
+        </div>
+      </div>`).join('')
+    : '<p class="hint" style="padding:12px 0">还没有卡片。可以手动新增，或回到编辑页重新整理。</p>';
+
+  $('#dStats').innerHTML = `
+    <dt>课程</dt><dd>${esc(n.course)}</dd>
+    <dt>卡片</dt><dd>${n.cards.length} 张</dd>
+    <dt>已掌握</dt><dd>${known} 张</dd>
+    <dt>今天到期</dt><dd>${due} 张</dd>
+    <dt>小测</dt><dd>${n.quiz.length ? n.quiz.length + ' 道' : '无'}</dd>`;
+}
+
+/* ---------- 卡片增删改 ---------- */
+let cardCtx = { nid: null, idx: null };
+
+function openCardModal(nid, idx) {
+  const n = library.find(x => x.id === nid);
+  if (!n) return;
+  cardCtx = { nid, idx: (idx === null || idx === undefined) ? null : Number(idx) };
+  const c = cardCtx.idx === null ? { q: '', a: '' } : n.cards[cardCtx.idx];
+  $('#cmTitle').textContent = cardCtx.idx === null ? '新增卡片' : '编辑卡片';
+  $('#cmQ').value = c.q || '';
+  $('#cmA').value = c.a || '';
+  openModal('#cardModal');
+  setTimeout(() => $('#cmQ').focus(), 60);
+}
+function saveCard() {
+  const n = library.find(x => x.id === cardCtx.nid);
+  if (!n) { closeModal('#cardModal'); return; }
+  const q = $('#cmQ').value.trim(), a = $('#cmA').value.trim();
+  if (!q || !a) { toast('问题和答案都要写一点'); return; }
+  if (cardCtx.idx === null) {
+    n.cards.push({ q, a, known: false, streak: 0, dueAt: Date.now() });
+  } else {
+    const c = n.cards[cardCtx.idx];
+    if (!c) return;
+    c.q = q; c.a = a;
+  }
+  saveLibrary();
+  closeModal('#cardModal');
+  renderDetail(); renderHome(); updateReviewStats();
+  toast('卡片已保存');
+}
+function removeCard(nid, idx) {
+  const n = library.find(x => x.id === nid);
+  if (!n || !n.cards[idx]) return;
+  const backup = n.cards[idx];
+  n.cards.splice(idx, 1);
+  saveLibrary(); renderDetail(); renderHome(); updateReviewStats();
+  toast('卡片已删除', '撤销', () => {
+    n.cards.splice(idx, 0, backup);
+    saveLibrary(); renderDetail(); renderHome(); updateReviewStats();
+  });
+}
+
+/* ---------- 弹层 ---------- */
+function openModal(sel) {
+  const m = $(sel);
+  if (!m) return;
+  m.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(sel) {
+  const m = $(sel);
+  if (!m) return;
+  m.classList.remove('on');
+  if ($$('.modal.on').length === 0) document.body.style.overflow = '';
+}
+
+/* ---------- 设置 ---------- */
+function syncThemeSeg() {
+  $$('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === settings.theme));
+}
+function openSettings() {
+  $('#motionToggle').checked = settings.motion !== false;
+  $('#goalSelect').value = String(Number(settings.dailyGoal) || 20);
+  syncThemeSeg();
+  openModal('#setModal');
+}
+function setTheme(t) {
+  settings.theme = t;
+  saveSettings();
+  applyTheme();
+}
+function setMotion(on) {
+  settings.motion = !!on;
+  saveSettings();
+  document.documentElement.classList.toggle('no-motion', !on);
+}
+function setGoal(v) {
+  settings.dailyGoal = Number(v) || 20;
+  saveSettings();
+  renderGoal();
+}
+function clearAll() {
+  if (!confirm('清空所有笔记、卡片、待办和记录？此操作不可恢复，建议先导出备份。')) return;
+  library = [];
+  tasks = [];
+  focusLog = {};
+  reviewLog = {};
+  [K.notes, K.tasks, K.focus, K.review].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  currentNoteId = null;
+  session = { queue: [], index: 0, revealed: false, noteId: null };
+  closeModal('#setModal');
+  renderHome(); renderNotes(); renderTasks(); updateReviewStats(); renderBadges();
+  renderFocusSummary(); renderFocusBars();
+  toast('已清空本机数据');
+}
+
+/* ---------- 全局搜索 ---------- */
+let searchHits = [];
+function openSearch() {
+  openModal('#searchModal');
+  $('#searchInput').value = '';
+  renderSearch('');
+  setTimeout(() => $('#searchInput').focus(), 60);
+}
+function renderSearch(q) {
+  const box = $('#searchResults');
+  const needle = String(q || '').trim().toLowerCase();
+  if (!needle) {
+    searchHits = [];
+    box.innerHTML = '<p class="sr-empty">输入关键词，搜索标题、正文和卡片。</p>';
+    return;
+  }
+  const hits = [];
+  library.forEach(n => {
+    if ((n.title + ' ' + n.course + ' ' + (n.text || '')).toLowerCase().includes(needle)) {
+      hits.push({ t: 'note', nid: n.id, title: n.title, sub: '笔记 · ' + n.course });
+    }
+    n.cards.forEach((c, i) => {
+      if ((c.q + ' ' + c.a).toLowerCase().includes(needle)) {
+        hits.push({ t: 'card', nid: n.id, idx: i, title: c.q, sub: '卡片 · ' + n.title });
+      }
+    });
+  });
+  searchHits = hits.slice(0, 8);
+  box.innerHTML = searchHits.length
+    ? searchHits.map((h, i) => `<button class="sr-item" onclick="openHit(${i})"><b>${esc(h.title)}</b><span>${esc(h.sub)}</span></button>`).join('')
+    : '<p class="sr-empty">没有找到匹配的内容。</p>';
+}
+function openHit(i) {
+  const h = searchHits[i];
+  if (!h) return;
+  closeModal('#searchModal');
+  openDetail(h.nid);
+}
+
+/* ---------- Markdown 导入 / 导出 ---------- */
+function download(text, name, type) {
+  const blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportNoteMd() {
+  const n = library.find(x => x.id === currentNoteId);
+  if (!n) return;
+  const md = '# ' + n.title + '\n\n课程：' + n.course + '\n\n' + (n.text || '') +
+    '\n\n## 记忆卡\n\n' + n.cards.map((c, i) => `**${i + 1}. ${c.q}**\n\n${c.a}\n`).join('\n');
+  download(md, n.title + '.md', 'text/markdown;charset=utf-8');
+  toast('已导出 Markdown');
+}
+function importText(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '').trim();
+    input.value = '';
+    if (!text) { toast('文件是空的'); return; }
+    const title = f.name.replace(/\.[^.]+$/, '');
+    const cards = splitLocally(text, title).map(c => ({ q: c.q, a: c.a, known: false, streak: 0, dueAt: Date.now() }));
+    if (!cards.length) { toast('内容太短，没能拆出卡片'); return; }
+    library.unshift({
+      id: Date.now(), title, course: '未分类', text, fileName: '',
+      created: new Date().toLocaleDateString('zh-CN'), summary: '', keyPoints: [], quiz: [], cards
+    });
+    saveLibrary();
+    renderNotes(); renderHome(); updateReviewStats();
+    toast(`已导入《${title}》，生成 ${cards.length} 张卡片`);
+  };
+  reader.readAsText(f);
+}
+
+/* ---------- 示例数据 ---------- */
+function loadDemo() {
+  if (library.length && !confirm('演示数据会追加到现有笔记后面，继续吗？')) return;
+  const now = Date.now();
+  const demo = [
+    {
+      id: now + 1, title: '化工原理 · 流体输送', course: '化工原理',
+      text: '离心泵启动前必须灌泵：泵内充满液体才能形成足够真空度，否则会产生气缚现象。\n\n气蚀发生在叶轮入口压强低于液体饱和蒸汽压时，气泡破裂冲击叶轮，长期会导致叶片损坏。\n\n管路特性曲线表示流量与所需压头的关系，与泵特性曲线的交点即工作点。',
+      created: new Date().toLocaleDateString('zh-CN'),
+      keyPoints: ['气缚与气蚀是两个不同概念', '工作点由两条曲线交点决定', '调节流量优先用阀门或变频'],
+      quiz: [
+        { question: '离心泵启动前灌泵主要是为了避免？', options: ['气蚀', '气缚', '喘振', '水锤'], answer_index: 1, explanation: '泵内存在气体会导致无法吸液，即气缚。' },
+        { question: '泵的工作点由什么决定？', options: ['仅泵特性曲线', '仅管路特性曲线', '两条曲线的交点', '电机功率'], answer_index: 2, explanation: '两条曲线交点同时满足泵与管路的能力。' }
+      ],
+      cards: [
+        { q: '离心泵为什么启动前要灌泵？', a: '泵内充满液体才能形成足够的真空度吸液，否则会产生气缚，泵空转不出水。' },
+        { q: '气蚀是怎么发生的？有什么后果？', a: '叶轮入口局部压强低于液体饱和蒸汽压，液体汽化形成气泡，气泡在高压区破裂冲击叶片，长期造成剥蚀和振动。' },
+        { q: '什么是泵的工作点？', a: '泵特性曲线与管路特性曲线的交点，表示系统稳定运行时的流量和压头。' }
+      ].map((c, i) => ({ ...c, known: i !== 1, streak: i === 1 ? 0 : 2 + i, dueAt: i === 1 ? now - 1000 : now + (i + 2) * DAY }))
+    },
+    {
+      id: now + 2, title: '高等数学 · 中值定理', course: '高等数学',
+      text: '罗尔定理：函数在闭区间连续、开区间可导，且两端点函数值相等，则区间内至少存在一点导数为零。\n\n拉格朗日中值定理：闭区间连续、开区间可导，则存在一点使 f(b)-f(a)=f′(ξ)(b-a)。\n\n柯西中值定理是两个函数之比的形式，常用于证明洛必达法则。',
+      created: new Date().toLocaleDateString('zh-CN'),
+      keyPoints: ['三个中值定理的条件不能省', '罗尔是拉格朗日的特例'],
+      quiz: [],
+      cards: [
+        { q: '罗尔定理的三个条件是什么？', a: '闭区间连续、开区间可导、两端点函数值相等；结论是存在一点导数为零。' },
+        { q: '拉格朗日中值定理的几何意义？', a: '曲线上至少存在一点，其切线平行于连接两端点的割线。' },
+        { q: '柯西中值定理和拉格朗日的关系？', a: '柯西定理取分母函数为 x 时即退化为拉格朗日中值定理。' }
+      ].map((c, i) => ({ ...c, known: i !== 2, streak: i === 2 ? 0 : i + 1, dueAt: i === 2 ? now - 1000 : now + (i + 3) * DAY }))
+    }
+  ];
+  library = demo.concat(library);
+  saveLibrary();
+  tasks.unshift({ id: Date.now() + 3, text: '复习流体输送章节', course: '化工原理', date: dayKey(new Date(Date.now() + 2 * DAY)), done: false });
+  saveTasks();
+  if (!Object.keys(reviewLog).length) {
+    [0,3,5,2,0,7,4,6,3,2,5,8,4,1,6,3,7,2,5,9].forEach((v, i) => {
+      if (!v) return;
+      reviewLog[dayKey(new Date(Date.now() - (19 - i) * DAY))] = { n: v, right: Math.max(0, v - Math.round(v * 0.15)) };
+    });
+    store.set(K.review, reviewLog);
+  }
+  renderHome(); renderNotes(); updateReviewStats();
+  toast('示例已载入，去「记忆卡」试试翻卡');
+  startSession(null);
+}
+
+/* ---------- 主题 ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', settings.theme);
+  $('#themeBtn').setAttribute('aria-label', '主题：' + settings.theme);
+  $('#themeBtn').title = '主题：' + ({ auto: '跟随系统', light: '浅色', dark: '深色' }[settings.theme]);
+  if (typeof syncThemeSeg === 'function') syncThemeSeg();
+  document.documentElement.classList.toggle('no-motion', settings.motion === false);
+}
+function cycleTheme() {
+  settings.theme = settings.theme === 'auto' ? 'light' : settings.theme === 'light' ? 'dark' : 'auto';
+  saveSettings();
+  applyTheme();
+  toast('主题：' + ({ auto: '跟随系统', light: '浅色', dark: '深色' }[settings.theme]));
+}
+
+/* ---------- 快捷键 ---------- */
+let lastKey = '';
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openSearch();
+    return;
+  }
+  if (e.key === 'Escape' && $$('.modal.on').length) {
+    e.preventDefault();
+    $$('.modal.on').forEach(m => closeModal('#' + m.id));
+    return;
+  }
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+    if (e.target.id === 'searchInput' && e.key === 'Enter') { e.preventDefault(); openHit(0); return; }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && $('#editor').classList.contains('on')) processNotes(false);
+    return;
+  }
+  const onReview = $('#review').classList.contains('on');
+  if (e.key === ' ' && onReview) { e.preventDefault(); flipCard(); return; }
+  if (onReview && (e.key === '1' || e.key === '2')) {
+    if (session.revealed) rateCard(e.key === '2');
+    return;
+  }
+  if (e.key === 'Escape') { $('#toast').classList.remove('on'); return; }
+  if (e.key.toLowerCase() === 'n') { e.preventDefault(); openEditor(); return; }
+  if (lastKey === 'g') {
+    const map = { h: 'home', n: 'notes', r: 'review', f: 'focus', a: 'about' };
+    if (map[e.key.toLowerCase()]) { go(map[e.key.toLowerCase()]); lastKey = ''; return; }
+  }
+  lastKey = e.key.toLowerCase();
+});
+
+/* ---------- 初始化 ---------- */
+function init() {
+  applyTheme();
+  $$('.nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  $('#themeBtn').addEventListener('click', cycleTheme);
+  $('#searchBtn').addEventListener('click', openSearch);
+  $('#setBtn').addEventListener('click', openSettings);
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal('#' + m.id); }));
+  $('#notes').addEventListener('input', updateCount);
+
+  // 首页小游戏入口
+  const gb = $('#gameBoardHome');
+  if (gb) {
+    gb.innerHTML = `<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div><b style="color:var(--ink);display:block;font-size:14.5px">玩两分钟，换换脑子</b><span class="hint">猜数字、反应力、打地鼠都在本地跑。</span></div>
+      <button class="btn primary" onclick="go('games')">去玩一会儿 →</button></div>`;
+  }
+
+  // PWA 安装
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferred = e;
+    $('#installApp').style.display = 'inline-flex';
+  });
+  $('#installApp').addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice;
+    deferred = null;
+    $('#installApp').style.display = 'none';
+  });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // 路由入口
+  const start = (location.hash || '#/home').replace('#/', '') || 'home';
+  go(TITLES[start] ? start : 'home', false);
+
+  // 初次渲染
+  renderHome();
+  renderNotes();
+  renderTasks();
+  renderFocusSummary();
+  renderFocusBars();
+  renderBadges();
+  updateReviewStats();
+  renderPickList();
+  paintTimer();
+
+  // 备份提醒
+  if (library.length && (!settings.lastExport || Date.now() - settings.lastExport > 7 * DAY)) {
+    setTimeout(() => toast('已经一周没备份了，建议导出一份 JSON', '去导出', exportNotes), 4000);
+  }
+  // AI 配置回填
+  $('#aiEndpoint').value = localStorage.getItem(K.ai) || '';
+  $('#aiToken').value = localStorage.getItem(K.aiToken) || '';
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
