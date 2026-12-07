@@ -1,4 +1,4 @@
-const VERSION = 'keban-cache-v10';
+const VERSION = 'keban-cache-v11';
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'icon.svg'];
 self.addEventListener('install', event => {
@@ -20,4 +20,3 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
 });
-
