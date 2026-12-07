@@ -283,6 +283,32 @@ textarea{resize:vertical;line-height:1.75}
 .game-board{min-height:170px}
 .game-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .game-choices .game-card{min-height:96px;text-align:center;padding:14px}
+.game-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.game-stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.game-stats b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.game-stats i{font-style:normal;font-size:11px;color:var(--muted);margin-left:2px}
+.game-stats span{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bg-soft);color:var(--muted);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chip.hi{background:var(--brand-soft);color:var(--brand-ink);border-color:transparent}
+.chip.lo{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.chip.ok{background:var(--brand);color:#072e27;border-color:transparent;font-weight:700}
+.combo{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.combo.hot{color:var(--brand);font-weight:700}
+.mole-grid .hole.hit{background:var(--brand-soft);border-color:var(--brand)}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.match-tile{position:relative;display:block;width:100%;min-height:88px;border-radius:12px;border:1px solid var(--line);background:var(--bg-soft);color:transparent;text-align:left;padding:10px 11px;font-size:12.5px;line-height:1.5;overflow:hidden;transition:transform .15s,background .15s,border-color .15s}
+.match-tile small{display:block;font-size:10px;letter-spacing:.1em;color:transparent;margin-bottom:4px}
+.match-tile span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.match-tile:not(.open):not(.matched)::before{content:'?';position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--brand)}
+.match-tile.open{color:var(--ink);background:var(--panel);border-color:var(--brand);transform:translateY(-1px)}
+.match-tile.open small{color:var(--brand)}
+.match-tile.matched{color:var(--muted);background:transparent;border-style:dashed;opacity:.72}
+.match-tile.matched small{color:var(--muted)}
+@media (max-width:760px){
+  .game-stats{grid-template-columns:1fr 1fr}
+  .match-grid{grid-template-columns:1fr 1fr}
+}
 .result-box{background:var(--brand-soft);border-radius:10px;padding:13px 15px;font-size:14px;color:var(--body);line-height:1.75;margin:12px 0}
 .zone{width:100%;min-height:150px;border-radius:14px;font-size:18px;font-weight:800;display:grid;place-items:center;margin:14px 0;border:1px solid var(--line)}
 .zone.idle{background:var(--bg-soft);color:var(--body)}
@@ -853,15 +879,17 @@ html.no-motion *{animation:none!important;transition:none!important}
 <!-- ============ 视图：游戏 ============ -->
 <section class="view" id="games">
   <div class="page-head">
-    <div><h1>休闲小游戏</h1><p>学习间隙玩一会儿，换换脑子。所有游戏都在本地运行。</p></div>
+    <div><h1>休闲小游戏</h1><p>学习间隙玩一会儿，换换脑子。所有游戏都在本地运行，成绩只存在这台设备上。</p></div>
     <button class="btn ghost" onclick="go('focus')">← 返回专注</button>
   </div>
+  <div class="game-stats" id="gameStats"></div>
   <div class="game-grid">
-    <button class="game-card" onclick="startGuess()"><span class="ge">🔢</span><b>猜数字</b><p>1 到 100，看看几次能猜中。</p></button>
-    <button class="game-card" onclick="startRps()"><span class="ge">✊</span><b>石头剪刀布</b><p>和电脑来几局，看看今天手气。</p></button>
-    <button class="game-card" onclick="startReaction()"><span class="ge">⚡</span><b>反应力挑战</b><p>等背景变绿再点，测测反应速度。</p></button>
-    <button class="game-card" onclick="startTic()"><span class="ge">⭕</span><b>井字棋</b><p>和电脑对弈，先连成一条线。</p></button>
-    <button class="game-card" onclick="startMole()"><span class="ge">🐹</span><b>打地鼠</b><p>20 秒内点中更多冒出来的地鼠。</p></button>
+    <button class="game-card" onclick="startMatch()"><span class="ge">🃏</span><b>知识配对</b><p>用你自己的卡片，翻牌把问题和答案配成对。</p></button>
+    <button class="game-card" onclick="startGuess()"><span class="ge">🔢</span><b>猜数字</b><p>1 到 100，看几次能猜中，范围会越缩越小。</p></button>
+    <button class="game-card" onclick="startReaction()"><span class="ge">⚡</span><b>反应力挑战</b><p>连测 3 次取平均，抢跑不计成绩。</p></button>
+    <button class="game-card" onclick="startMole()"><span class="ge">🐹</span><b>打地鼠</b><p>30 秒连击加分，手越快地鼠躲得越急。</p></button>
+    <button class="game-card" onclick="startTic()"><span class="ge">⭕</span><b>井字棋</b><p>三档难度可选，无敌模式几乎赢不了。</p></button>
+    <button class="game-card" onclick="startRps()"><span class="ge">✊</span><b>石头剪刀布</b><p>和电脑猜拳，看看最多能连赢几局。</p></button>
   </div>
   <div class="panel game-board" id="gameBoard">
     <div class="empty"><b>选一个小游戏</b><p>点上面的卡片开始，随时可以返回。</p></div>
@@ -1128,6 +1156,7 @@ function go(view, push = true) {
   if (view === 'notes') renderNotes();
   if (view === 'review') { updateReviewStats(); if (!session.queue.length && allCards().due > 0) buildQueue(null); renderCard(); renderPickList(); }
   if (view === 'focus') { renderTasks(); renderFocusBars(); renderBadges(); }
+  if (view === 'games') renderGameHome();
   if (view === 'detail') renderDetail();
   if (view === 'home') renderHome();
 }
@@ -1876,82 +1905,179 @@ function renderBadges() {
 }
 
 /* ---------- 小游戏 ---------- */
+/* ---------- 小游戏 ---------- */
+function gBest(key, def) {
+  const v = Number(localStorage.getItem(key));
+  return isNaN(v) || !v ? def : v;
+}
+function gSetBest(key, val) {
+  try { localStorage.setItem(key, String(val)); } catch (e) {}
+}
+function shuffleArr(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function clearGameTimers() {
+  if (typeof moleTimers !== 'undefined') {
+    moleTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    moleTimers = [];
+  }
+  if (typeof matchTimer !== 'undefined' && matchTimer) {
+    clearInterval(matchTimer);
+    matchTimer = null;
+  }
+  if (typeof moleTick !== 'undefined' && moleTick) {
+    clearInterval(moleTick);
+    moleTick = null;
+  }
+}
 function gameShell(title, desc, inner) {
+  clearGameTimers();
   $('#gameBoard').innerHTML = `<div class="panel-head"><h3>${title}</h3><button class="btn quiet" onclick="go('games')">换一个</button></div><p class="hint">${desc}</p>${inner}`;
 }
-let guessTarget = 0, guessCount = 0;
+function renderGameHome() {
+  const el = $('#gameStats');
+  if (!el) return;
+  const rb = gBest('keban-reaction-best-v1', 0);
+  const mb = gBest('keban-mole-best-v1', 0);
+  const gb = gBest('keban-guess-best-v1', 0);
+  const tb = gBest('keban-match-best-v1', 0);
+  el.innerHTML =
+    `<div><b>${rb ? rb + '<i>ms</i>' : '—'}</b><span>最快反应</span></div>` +
+    `<div><b>${mb || '—'}</b><span>打地鼠最高分</span></div>` +
+    `<div><b>${gb || '—'}</b><span>猜数字最少次数</span></div>` +
+    `<div><b>${tb || '—'}</b><span>配对最少步数</span></div>`;
+}
+
+/* ---------- 猜数字 ---------- */
+let guessTarget = 0, guessCount = 0, guessLo = 1, guessHi = 100, guessHist = [];
 function startGuess() {
   guessTarget = 1 + Math.floor(Math.random() * 100);
-  guessCount = 0;
-  gameShell('猜数字', '我想好了一个 1 到 100 的整数，你猜猜看。', `
+  guessCount = 0; guessLo = 1; guessHi = 100; guessHist = [];
+  const best = gBest('keban-guess-best-v1', 0);
+  gameShell('猜数字', '1–100 之间有一个数，每猜一次范围就缩一圈。', `
     <div class="guess"><input id="guessInput" type="number" min="1" max="100" placeholder="输入 1–100" aria-label="猜一个数字" onkeydown="if(event.key==='Enter')submitGuess()"><button class="btn primary" onclick="submitGuess()">猜！</button></div>
-    <div class="result-box" id="guessOut">准备好就开始。</div>
-    <p class="hint" id="guessCount">已猜 0 次</p>`);
+    <div class="result-box" id="guessOut">当前范围 <b>1 – 100</b>，你先来。</div>
+    <div class="chips" id="guessHist"></div>
+    <p class="hint" id="guessCount">已猜 0 次${best ? ' · 历史最少 ' + best + ' 次' : ''}</p>`);
   setTimeout(() => { const el = $('#guessInput'); if (el) el.focus(); }, 50);
+}
+function paintGuessChips() {
+  const box = $('#guessHist');
+  if (!box) return;
+  box.innerHTML = guessHist.map(g =>
+    `<span class="chip ${g.ok ? 'ok' : g.dir < 0 ? 'lo' : 'hi'}">${g.n}${g.ok ? ' ✓' : g.dir < 0 ? ' ↑' : ' ↓'}</span>`
+  ).join('');
 }
 function submitGuess() {
   const input = $('#guessInput'), out = $('#guessOut');
+  if (!input || !out || input.disabled) return;
   const n = Number(input.value);
-  if (!Number.isInteger(n) || n < 1 || n > 100) { out.textContent = '请输入 1 到 100 之间的整数'; return; }
+  if (!Number.isInteger(n) || n < 1 || n > 100) { out.innerHTML = '请输入 1 到 100 之间的整数。'; return; }
   guessCount++;
-  $('#guessCount').textContent = '已猜 ' + guessCount + ' 次';
+  const item = { n, dir: 0, ok: false };
+  guessHist.push(item);
   if (n === guessTarget) {
-    out.innerHTML = `🎉 猜中了！你用了 <b>${guessCount}</b> 次。`;
+    item.ok = true;
+    paintGuessChips();
+    const best = gBest('keban-guess-best-v1', 0);
+    let extra = '';
+    if (!best || guessCount < best) {
+      gSetBest('keban-guess-best-v1', guessCount);
+      extra = ' · 新的最少纪录 🏆';
+      renderGameHome();
+    }
+    out.innerHTML = `🎉 猜中了，答案是 <b>${guessTarget}</b>，你用了 <b>${guessCount}</b> 次${extra}<br><button class="btn ghost sm" style="margin-top:10px" onclick="startGuess()">再来一局</button>`;
+    $('#guessCount').textContent = '点「换一个」再进来就能开新局';
     input.disabled = true;
-    input.nextElementSibling.disabled = true;
-  } else {
-    out.textContent = n < guessTarget ? '再大一点 ↑' : '再小一点 ↓';
-    input.value = '';
-    input.focus();
+    const btn = input.nextElementSibling;
+    if (btn) btn.disabled = true;
+    return;
   }
+  if (n < guessTarget) { guessLo = Math.max(guessLo, n + 1); item.dir = -1; }
+  else { guessHi = Math.min(guessHi, n - 1); item.dir = 1; }
+  out.innerHTML = `${n < guessTarget ? '再大一点 ↑' : '再小一点 ↓'}　当前范围 <b>${guessLo} – ${guessHi}</b>`;
+  $('#guessCount').textContent = `已猜 ${guessCount} 次`;
+  paintGuessChips();
+  input.value = '';
+  input.focus();
+}
+
+/* ---------- 石头剪刀布 ---------- */
+function rpsStatsText(st) {
+  const rate = st.played ? Math.round(st.wins / st.played * 100) : 0;
+  return `累计 ${st.played} 局 · 赢 ${st.wins} 局（${rate}%）· 当前连胜 ${st.streak || 0} · 最长连胜 ${st.best || 0}`;
 }
 function startRps() {
-  const st = store.get('keban-rps-v1', { played: 0, wins: 0 });
-  gameShell('石头剪刀布', '选一个出拳，和电脑来一局。', `
+  const st = store.get('keban-rps-v1', { played: 0, wins: 0, streak: 0, best: 0 });
+  gameShell('石头剪刀布', '点一个出拳，也可以直接按键盘 1 / 2 / 3。', `
     <div class="game-choices">
-      <button class="game-card" onclick="playRps(0)"><span class="ge">✊</span><b>石头</b></button>
-      <button class="game-card" onclick="playRps(1)"><span class="ge">✌️</span><b>剪刀</b></button>
-      <button class="game-card" onclick="playRps(2)"><span class="ge">🖐️</span><b>布</b></button>
+      <button class="game-card" onclick="playRps(0)"><span class="ge">✊</span><b>石头</b><p class="hint">按 1</p></button>
+      <button class="game-card" onclick="playRps(1)"><span class="ge">✌️</span><b>剪刀</b><p class="hint">按 2</p></button>
+      <button class="game-card" onclick="playRps(2)"><span class="ge">🖐️</span><b>布</b><p class="hint">按 3</p></button>
     </div>
     <div class="result-box" id="rpsOut">准备好了吗？</div>
-    <p class="hint" id="rpsStats">累计 ${st.played} 局 · 赢 ${st.wins} 局</p>`);
+    <p class="hint" id="rpsStats">${rpsStatsText(st)}</p>`);
 }
 function playRps(user) {
   const names = ['石头', '剪刀', '布'], emojis = ['✊', '✌️', '🖐️'];
   const pc = Math.floor(Math.random() * 3);
-  const st = store.get('keban-rps-v1', { played: 0, wins: 0 });
+  const st = store.get('keban-rps-v1', { played: 0, wins: 0, streak: 0, best: 0 });
   st.played++;
-  let msg = '平局，再来一局？';
-  if (user !== pc && (user - pc + 3) % 3 === 2) { st.wins++; msg = '你赢啦！'; }
-  else if (user !== pc) msg = '电脑赢了，再来一局？';
+  let msg;
+  if (user === pc) { msg = '平局，再来一局？'; }
+  else if ((user - pc + 3) % 3 === 2) {
+    st.wins++;
+    st.streak = (st.streak || 0) + 1;
+    st.best = Math.max(st.best || 0, st.streak);
+    msg = '你赢了 🎉';
+  } else {
+    st.streak = 0;
+    msg = '电脑赢了，再来一局？';
+  }
   store.set('keban-rps-v1', st);
-  $('#rpsOut').innerHTML = `${emojis[user]} 你出 ${names[user]}　VS　${emojis[pc]} 电脑出 ${names[pc]}<br><b>${msg}</b>`;
-  $('#rpsStats').textContent = `累计 ${st.played} 局 · 赢 ${st.wins} 局`;
+  const out = $('#rpsOut');
+  if (!out) return;
+  out.innerHTML = `${emojis[user]} 你出${names[user]}　VS　${emojis[pc]} 电脑出${names[pc]}<br><b>${msg}</b>`;
+  const s = $('#rpsStats');
+  if (s) s.textContent = rpsStatsText(st);
 }
-let reactionState = 'idle', reactionTimer = null, reactionAt = 0;
+
+/* ---------- 反应力 ---------- */
+let reactionState = 'idle', reactionTimer = null, reactionAt = 0, rTimes = [];
 function startReaction() {
-  const best = Number(localStorage.getItem('keban-reaction-best-v1')) || 0;
-  gameShell('反应力挑战', '点一下开始，等背景变绿后马上再点。提前点算失败。', `
+  const best = gBest('keban-reaction-best-v1', 0);
+  rTimes = [];
+  gameShell('反应力挑战', '点一下开始，等背景变绿后马上再点。连测 3 次取平均，抢跑这次不算。', `
     <button class="zone idle" id="zone" onclick="tapZone()">点这里开始</button>
-    <div class="result-box" id="reactionOut">准备好测测反应速度？</div>
-    <p class="hint">个人最佳：${best ? best + ' 毫秒' : '暂无'}</p>`);
+    <div class="result-box" id="reactionOut">准备连测 3 次。</div>
+    <div class="chips" id="reactionChips"></div>
+    <p class="hint">个人最佳单次：${best ? best + ' 毫秒' : '暂无'}</p>`);
   reactionState = 'idle';
-  if (reactionTimer) { clearTimeout(reactionTimer); reactionTimer = null; }
 }
 function tapZone() {
   const zone = $('#zone'), out = $('#reactionOut');
-  if (!zone) return;
+  if (!zone || !out) return;
   if (reactionState === 'idle') {
+    if (rTimes.length >= 3) {
+      rTimes = [];
+      const c = $('#reactionChips');
+      if (c) c.innerHTML = '';
+    }
     reactionState = 'wait';
     zone.className = 'zone wait';
     zone.textContent = '等绿色出现…';
-    out.textContent = '稳住，别抢跑';
+    out.textContent = `第 ${rTimes.length + 1} 次，稳住别抢跑`;
     reactionTimer = setTimeout(() => {
       reactionState = 'go';
       reactionAt = performance.now();
       zone.className = 'zone go';
       zone.textContent = '现在点！';
-    }, 1200 + Math.random() * 2500);
+    }, 1200 + Math.random() * 2200);
     return;
   }
   if (reactionState === 'wait') {
@@ -1960,30 +2086,58 @@ function tapZone() {
     reactionState = 'idle';
     zone.className = 'zone idle';
     zone.textContent = '再试一次';
-    out.textContent = '抢跑了，等变绿再点哦';
+    out.textContent = '抢跑了，这一次不计成绩。';
     return;
   }
   if (reactionState === 'go') {
     const ms = Math.round(performance.now() - reactionAt);
     reactionState = 'idle';
     zone.className = 'zone idle';
-    zone.textContent = '再测一次';
-    let best = Number(localStorage.getItem('keban-reaction-best-v1')) || 0;
+    rTimes.push(ms);
+    let best = gBest('keban-reaction-best-v1', 0);
     let extra = '';
-    if (!best || ms < best) { best = ms; localStorage.setItem('keban-reaction-best-v1', String(ms)); extra = ' 🏆 新纪录！'; }
-    out.innerHTML = `你的反应时间：<b>${ms} 毫秒</b>${ms < 250 ? '，反应很快！' : '，再试试能不能更快。'}${extra}<br><span class="hint">个人最佳：${best} 毫秒</span>`;
+    if (!best || ms < best) {
+      gSetBest('keban-reaction-best-v1', ms);
+      extra = ' 🏆 新纪录';
+      renderGameHome();
+    }
+    const chips = $('#reactionChips');
+    if (chips) chips.innerHTML = rTimes.map((t, i) =>
+      `<span class="chip ${i === rTimes.length - 1 ? 'hi' : ''}">${t}ms</span>`).join('');
+    if (rTimes.length < 3) {
+      zone.textContent = '测下一次';
+      out.innerHTML = `第 ${rTimes.length} 次：<b>${ms} 毫秒</b>${extra}<br><span class="hint">还剩 ${3 - rTimes.length} 次</span>`;
+    } else {
+      const avg = Math.round(rTimes.reduce((a, b) => a + b, 0) / rTimes.length);
+      const grade = avg < 220 ? '职业选手级' : avg < 280 ? '反应很快' : avg < 360 ? '正常水平' : '今天有点累';
+      zone.textContent = '再测一轮';
+      out.innerHTML = `平均 <b>${avg} 毫秒</b>（${rTimes.join(' / ')}）· ${grade}${extra}<br><span class="hint">点一下开始新一轮</span>`;
+    }
   }
 }
-let ticBoard = Array(9).fill(''), ticDone = false;
-function startTic() {
+
+/* ---------- 井字棋 ---------- */
+let ticBoard = Array(9).fill(''), ticDone = false, ticLevel = 'hard';
+function ticStatsText() {
+  const st = store.get('keban-tic-v1', { w: 0, l: 0, d: 0 });
+  return `战绩 胜 ${st.w} · 平 ${st.d} · 负 ${st.l}`;
+}
+function startTic(level) {
+  if (level) ticLevel = level;
   ticBoard = Array(9).fill('');
   ticDone = false;
-  drawTic('你先下，使用 X');
+  drawTic('你先下，执 X。');
 }
 function drawTic(msg) {
-  $('#gameBoard').innerHTML = `<div class="panel-head"><h3>井字棋</h3><button class="btn quiet" onclick="go('games')">换一个</button></div><p class="hint">${msg}</p>
+  const seg = `<div class="seg" style="margin:0 0 12px">` +
+    [['easy', '简单'], ['mid', '普通'], ['hard', '无敌']].map(([k, v]) =>
+      `<button class="${ticLevel === k ? 'on' : ''}" onclick="startTic('${k}')">${v}</button>`).join('') +
+    `</div>`;
+  $('#gameBoard').innerHTML = `<div class="panel-head"><h3>井字棋</h3><button class="btn quiet" onclick="go('games')">换一个</button></div>
+    ${seg}
+    <p class="hint">${msg}</p>
     <div class="ttt">${ticBoard.map((v, i) => `<button onclick="moveTic(${i})" aria-label="第 ${i + 1} 格">${v || '·'}</button>`).join('')}</div>
-    <button class="btn ghost sm" onclick="startTic()">重新开始</button>`;
+    <div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="startTic()">重新开始</button><span class="hint">${ticStatsText()}</span></div>`;
 }
 function ticWinner(b) {
   const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -1995,21 +2149,25 @@ function moveTic(i) {
   ticBoard[i] = 'X';
   let r = ticWinner(ticBoard);
   if (r) return finishTic(r);
-  let mv = bestMove('O');
-  if (mv < 0) mv = bestMove('X');
-  if (mv < 0 && !ticBoard[4]) mv = 4;
-  if (mv < 0) {
+  let mv = -1;
+  if (ticLevel !== 'easy') {
+    mv = bestMove('O');
+    if (mv < 0) mv = bestMove('X');
+  }
+  if (mv < 0 && ticLevel === 'hard' && !ticBoard[4]) mv = 4;
+  if (mv < 0 && ticLevel === 'hard') {
     const corners = [0, 2, 6, 8].filter(x => !ticBoard[x]);
     if (corners.length) mv = corners[Math.floor(Math.random() * corners.length)];
   }
   if (mv < 0) {
     const free = ticBoard.map((v, n) => v ? -1 : n).filter(n => n >= 0);
+    if (!free.length) return finishTic('tie');
     mv = free[Math.floor(Math.random() * free.length)];
   }
   ticBoard[mv] = 'O';
   r = ticWinner(ticBoard);
   if (r) return finishTic(r);
-  drawTic('轮到你下，使用 X');
+  drawTic('轮到你下。');
 }
 function bestMove(mark) {
   for (let i = 0; i < 9; i++) {
@@ -2023,48 +2181,205 @@ function bestMove(mark) {
 }
 function finishTic(r) {
   ticDone = true;
-  drawTic(r === 'X' ? '你赢啦！🎉' : r === 'O' ? '电脑赢了，再来一局？' : '平局，再试一次吧。');
+  const st = store.get('keban-tic-v1', { w: 0, l: 0, d: 0 });
+  if (r === 'X') st.w++;
+  else if (r === 'O') st.l++;
+  else st.d++;
+  store.set('keban-tic-v1', st);
+  drawTic(r === 'X' ? '你赢啦 🎉' : r === 'O' ? '电脑赢了，再来一局？' : '平局，棋盘满了。');
 }
-let moleLeft = 20, moleScore = 0, moleIdx = -1, moleT1 = null, moleT2 = null;
+
+/* ---------- 打地鼠 ---------- */
+let moleLeft = 0, moleScore = 0, moleCombo = 0, moleBestCombo = 0, moleHits = 0, moleTaps = 0;
+let moleActive = -1, moleTimers = [], moleTick = null;
 function startMole() {
-  clearInterval(moleT1); clearInterval(moleT2);
-  moleLeft = 20; moleScore = 0; moleIdx = -1;
+  clearGameTimers();
+  moleLeft = 30; moleScore = 0; moleCombo = 0; moleBestCombo = 0;
+  moleHits = 0; moleTaps = 0; moleActive = -1;
+  const best = gBest('keban-mole-best-v1', 0);
   $('#gameBoard').innerHTML = `<div class="panel-head"><h3>打地鼠</h3><button class="btn quiet" onclick="go('games')">换一个</button></div>
-    <p class="hint">20 秒内点中出现的地鼠，点空洞不扣分。</p>
-    <p class="hint" style="margin-top:8px">剩余 <b id="moleTime" class="mono">20</b> 秒 · 得分 <b id="moleScore" class="mono">0</b></p>
+    <p class="hint">30 秒。连击每 4 次加一分，点空洞会断连击。</p>
+    <div class="progress" style="margin:14px 0 8px"><i id="moleBar" style="width:100%"></i></div>
+    <p class="hint" style="display:flex;justify-content:space-between;align-items:center">
+      <span>剩余 <b id="moleTime" class="mono">30</b> 秒</span>
+      <span>得分 <b id="moleScore" class="mono">0</b></span>
+      <span class="combo" id="moleCombo">连击 0</span>
+    </p>
     <div class="mole-grid">${Array.from({ length: 9 }, (_, i) => `<button class="hole" data-h="${i}" aria-label="洞 ${i + 1}" onclick="whack(${i})">·</button>`).join('')}</div>
-    <div class="result-box" id="moleOut">开始！</div>`;
-  moveMole();
-  moleT2 = setInterval(moveMole, 680);
-  moleT1 = setInterval(() => {
+    <div class="result-box" id="moleOut">开始！${best ? '历史最高 ' + best + ' 分' : ''}</div>`;
+  spawnMole();
+  moleTick = setInterval(() => {
+    if (!document.getElementById('moleTime')) { clearInterval(moleTick); return; }
     moleLeft--;
-    const t = $('#moleTime'); if (t) t.textContent = moleLeft;
+    const t = $('#moleTime');
+    if (t) t.textContent = Math.max(0, moleLeft);
+    const bar = $('#moleBar');
+    if (bar) bar.style.width = Math.max(0, moleLeft / 30 * 100) + '%';
     if (moleLeft <= 0) endMole();
   }, 1000);
 }
-function moveMole() {
+function spawnMole() {
   if (moleLeft <= 0) return;
   const holes = $$('.hole');
   if (!holes.length) return;
-  holes.forEach(h => { h.classList.remove('live'); h.textContent = '·'; });
-  moleIdx = Math.floor(Math.random() * holes.length);
-  holes[moleIdx].classList.add('live');
-  holes[moleIdx].textContent = '🐹';
+  holes.forEach(h => { h.classList.remove('live', 'hit'); h.textContent = '·'; });
+  moleActive = Math.floor(Math.random() * holes.length);
+  const h = holes[moleActive];
+  h.classList.add('live');
+  h.textContent = '🐹';
+  const elapsed = 30 - moleLeft;
+  const held = Math.max(480, 900 - elapsed * 12);
+  moleTimers.push(setTimeout(() => {
+    if (moleActive < 0) return;
+    const cur = $$('.hole')[moleActive];
+    if (cur) { cur.classList.remove('live'); cur.textContent = '·'; }
+    moleActive = -1;
+    if (moleCombo > 0) { moleCombo = 0; paintMoleCombo(); }
+  }, held));
+  moleTimers.push(setTimeout(spawnMole, held + Math.max(180, 400 - elapsed * 6)));
+}
+function paintMoleCombo() {
+  const el = $('#moleCombo');
+  if (!el) return;
+  el.textContent = moleCombo ? '连击 ×' + moleCombo : '连击 0';
+  el.classList.toggle('hot', moleCombo >= 3);
 }
 function whack(i) {
-  if (i !== moleIdx || moleLeft <= 0) return;
-  moleScore++;
-  const s = $('#moleScore'); if (s) s.textContent = moleScore;
+  if (moleLeft <= 0) return;
+  moleTaps++;
+  const out = $('#moleOut');
+  if (i !== moleActive) {
+    moleCombo = 0;
+    paintMoleCombo();
+    if (out) out.textContent = '点空了，连击归零。';
+    return;
+  }
+  moleHits++;
+  moleCombo++;
+  moleBestCombo = Math.max(moleBestCombo, moleCombo);
+  const gain = 1 + Math.min(2, Math.floor((moleCombo - 1) / 4));
+  moleScore += gain;
   const h = $(`.hole[data-h="${i}"]`);
-  if (h) { h.classList.remove('live'); h.textContent = '✨'; }
-  moleIdx = -1;
+  if (h) { h.classList.remove('live'); h.classList.add('hit'); h.textContent = '✨'; }
+  moleActive = -1;
+  const s = $('#moleScore');
+  if (s) s.textContent = moleScore;
+  paintMoleCombo();
+  if (out) out.textContent = gain > 1 ? `+${gain} 连击加成！` : '+1';
 }
 function endMole() {
-  clearInterval(moleT1); clearInterval(moleT2);
+  clearGameTimers();
   moleLeft = 0;
-  const t = $('#moleTime'); if (t) t.textContent = '0';
+  moleActive = -1;
+  const t = $('#moleTime');
+  if (t) t.textContent = '0';
+  const bar = $('#moleBar');
+  if (bar) bar.style.width = '0%';
   const out = $('#moleOut');
-  if (out) out.textContent = `时间到！你打中了 ${moleScore} 只地鼠。`;
+  if (!out) return;
+  const acc = moleTaps ? Math.round(moleHits / moleTaps * 100) : 0;
+  const best = gBest('keban-mole-best-v1', 0);
+  let extra = '';
+  if (!best || moleScore > best) {
+    gSetBest('keban-mole-best-v1', moleScore);
+    extra = ' 🏆 新纪录！';
+    renderGameHome();
+  }
+  const grade = moleScore >= 45 ? '手速怪物' : moleScore >= 32 ? '很灵敏' : moleScore >= 20 ? '还不错' : '再来一局热热身';
+  out.innerHTML = `时间到：<b>${moleScore}</b> 分 · 命中 ${moleHits} 只 · 最长连击 ${moleBestCombo} · 命中率 ${acc}%<br><b>${grade}</b>${extra}<br><span class="hint">历史最高 ${Math.max(best, moleScore)} 分</span><br><button class="btn ghost sm" style="margin-top:10px" onclick="startMole()">再来一局</button>`;
+}
+
+/* ---------- 知识配对 ---------- */
+let matchState = null, matchTimer = null;
+function startMatch() {
+  const pool = [];
+  library.forEach(n => (n.cards || []).forEach(c => pool.push({ q: c.q, a: c.a })));
+  if (pool.length < 3) {
+    gameShell('知识配对', '把笔记里的问题和答案配成对。', '<div class="result-box">笔记里至少要有 3 张卡片才能玩。先去「我的笔记」添加几张，再回来。</div>');
+    return;
+  }
+  const pick = shuffleArr(pool).slice(0, Math.min(6, pool.length));
+  const tiles = [];
+  pick.forEach((p, i) => {
+    tiles.push({ id: i, kind: '问', text: p.q });
+    tiles.push({ id: i, kind: '答', text: p.a });
+  });
+  matchState = { tiles: shuffleArr(tiles), open: [], done: 0, moves: 0, lock: false, start: Date.now(), total: pick.length };
+  renderMatch();
+  matchTimer = setInterval(() => {
+    const el = $('#matchTime');
+    if (!el) { clearInterval(matchTimer); matchTimer = null; return; }
+    if (matchState) el.textContent = Math.round((Date.now() - matchState.start) / 1000) + 's';
+  }, 500);
+}
+function renderMatch() {
+  const st = matchState;
+  if (!st) return;
+  $('#gameBoard').innerHTML = `<div class="panel-head"><h3>知识配对</h3><button class="btn quiet" onclick="go('games')">换一个</button></div>
+    <p class="hint">翻开两张牌，问题和答案对得上就留下。共 ${st.total} 对，翻得越少越好。</p>
+    <p class="hint" style="display:flex;gap:16px;margin-top:6px">
+      <span>已配对 <b id="matchDone">0</b>/${st.total}</span>
+      <span>翻牌 <b id="matchMoves">0</b> 次</span>
+      <span>用时 <b id="matchTime">0s</b></span>
+    </p>
+    <div class="match-grid">${st.tiles.map((t, i) =>
+      `<button class="match-tile" data-i="${i}" onclick="flipTile(${i})"><small>${t.kind}</small><span>${esc(t.text)}</span></button>`).join('')}</div>
+    <div class="result-box" id="matchOut">先看一遍位置，再开始翻。</div>`;
+}
+function flipTile(i) {
+  const st = matchState;
+  if (!st || st.lock) return;
+  const el = $(`.match-tile[data-i="${i}"]`);
+  if (!el || el.classList.contains('open') || el.classList.contains('matched')) return;
+  el.classList.add('open');
+  st.open.push(i);
+  if (st.open.length < 2) return;
+  const a = st.open[0], b = st.open[1];
+  st.open = [];
+  st.moves++;
+  const mv = $('#matchMoves');
+  if (mv) mv.textContent = st.moves;
+  const ta = st.tiles[a], tb = st.tiles[b];
+  if (ta.id === tb.id) {
+    setTimeout(() => {
+      const ea = $(`.match-tile[data-i="${a}"]`), eb = $(`.match-tile[data-i="${b}"]`);
+      if (ea) ea.classList.add('matched');
+      if (eb) eb.classList.add('matched');
+      st.done++;
+      const d = $('#matchDone');
+      if (d) d.textContent = st.done;
+      const out = $('#matchOut');
+      if (out) out.textContent = '配对成功 +1';
+      if (st.done >= st.total) finishMatch();
+    }, 200);
+  } else {
+    st.lock = true;
+    const out = $('#matchOut');
+    if (out) out.textContent = '这两张对不上，记住位置。';
+    setTimeout(() => {
+      const ea = $(`.match-tile[data-i="${a}"]`), eb = $(`.match-tile[data-i="${b}"]`);
+      if (ea) ea.classList.remove('open');
+      if (eb) eb.classList.remove('open');
+      st.open = [];
+      st.lock = false;
+    }, 760);
+  }
+}
+function finishMatch() {
+  const st = matchState;
+  if (!st) return;
+  if (matchTimer) { clearInterval(matchTimer); matchTimer = null; }
+  const secs = Math.round((Date.now() - st.start) / 1000);
+  const best = gBest('keban-match-best-v1', 0);
+  let extra = '';
+  if (!best || st.moves < best) {
+    gSetBest('keban-match-best-v1', st.moves);
+    extra = ' 🏆 新的最少步数！';
+    renderGameHome();
+  }
+  const out = $('#matchOut');
+  if (!out) return;
+  out.innerHTML = `全部配对完成：<b>${st.moves}</b> 步 · 用时 ${secs} 秒${extra}<br><span class="hint">最少步数越接近 ${st.total} 越说明你记得牢。</span><br><button class="btn ghost sm" style="margin-top:10px" onclick="startMatch()">再来一局</button>`;
 }
 
 /* ---------- 笔记详情 ---------- */
@@ -2384,6 +2699,10 @@ document.addEventListener('keydown', e => {
     if (session.revealed) rateCard(e.key === '2');
     return;
   }
+  if ($('#games').classList.contains('on') && $('#rpsOut') && ['1', '2', '3'].includes(e.key)) {
+    playRps(Number(e.key) - 1);
+    return;
+  }
   if (e.key === 'Escape') { $('#toast').classList.remove('on'); return; }
   if (e.key.toLowerCase() === 'n') { e.preventDefault(); openEditor(); return; }
   if (lastKey === 'g') {
@@ -2407,7 +2726,7 @@ function init() {
   const gb = $('#gameBoardHome');
   if (gb) {
     gb.innerHTML = `<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <div><b style="color:var(--ink);display:block;font-size:14.5px">玩两分钟，换换脑子</b><span class="hint">猜数字、反应力、打地鼠都在本地跑。</span></div>
+      <div><b style="color:var(--ink);display:block;font-size:14.5px">玩两分钟，换换脑子</b><span class="hint">知识配对、猜数字、打地鼠、井字棋都在本地跑。</span></div>
       <button class="btn primary" onclick="go('games')">去玩一会儿 →</button></div>`;
   }
 
@@ -2440,6 +2759,7 @@ function init() {
   renderFocusSummary();
   renderFocusBars();
   renderBadges();
+  renderGameHome();
   updateReviewStats();
   renderPickList();
   paintTimer();
